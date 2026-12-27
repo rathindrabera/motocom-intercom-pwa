@@ -1,9 +1,0 @@
-{
-  "name": "MotoCom",
-  "short_name": "MotoCom",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#090611",
-  "theme_color": "#7F00FF"
-}
