@@ -69,6 +69,25 @@
       background: linear-gradient(135deg, var(--magenta), var(--violet));
       box-shadow: 0 0 12px var(--magenta);
     }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rider-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(127, 0, 255, 0.2);
+      border: 1px solid rgba(255, 0, 255, 0.35);
+      color: var(--text);
+      cursor: pointer;
+      max-width: 110px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .status-pill {
       font-size: 0.72rem;
       font-weight: 600;
@@ -139,7 +158,7 @@
     input:focus, textarea:focus { border-color: var(--magenta); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .btn {
-      border: none;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
       font-family: inherit;
@@ -148,14 +167,85 @@
       color: #fff;
       cursor: pointer;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      transition: transform 0.12s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
     .btn-primary {
       background: linear-gradient(135deg, var(--violet), var(--magenta));
-      border: none;
+      border-color: transparent;
     }
     .btn-danger { background: rgba(255, 61, 87, 0.2); border-color: var(--danger); color: #ff8a9b; }
     .btn:active { transform: scale(0.98); }
+    .btn:focus-visible,
+    .btn.role-active {
+      outline: none;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 0, 255, 0.45), 0 0 18px rgba(255, 0, 255, 0.35);
+    }
+    .btn.role-inactive {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .roster-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .roster-count {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(127, 0, 255, 0.25);
+      color: #e9d5ff;
+    }
+    .roster-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .roster-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .roster-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 6px var(--ok);
+    }
+    .roster-you {
+      font-size: 0.68rem;
+      color: var(--magenta);
+      margin-left: 4px;
+      font-weight: 600;
+    }
+    .roster-role {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
     .ptt-wrap {
       display: flex;
       flex-direction: column;
@@ -229,6 +319,28 @@
       align-items: center;
       gap: 8px;
     }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 6, 17, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 0, 255, 0.4);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .modal-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .modal-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
     footer {
       text-align: center;
       padding: 14px 16px;
@@ -243,10 +355,23 @@
   </style>
 </head>
 <body>
+  <!-- Name Prompt Modal -->
+  <div id="nameModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Rider Name</h2>
+      <p>Enter your name so everyone in the room can see who joined.</p>
+      <input id="riderNameInput" type="text" maxlength="24" placeholder="e.g. Rathindra" />
+      <button id="saveNameBtn" class="btn btn-primary" style="width:100%;margin-top:12px;">Save &amp; Continue</button>
+    </div>
+  </div>
+
   <div class="app">
     <header>
       <div class="brand"><span class="brand-dot"></span>MotoCom</div>
-      <div class="status-pill"><span id="statusDot" class="status-dot"></span><span id="statusText">Idle</span></div>
+      <div class="header-right">
+        <button id="riderChip" class="rider-chip" title="Tap to change name">Rider</button>
+        <div class="status-pill"><span id="statusDot" class="status-dot"></span><span id="statusText">Idle</span></div>
+      </div>
     </header>
 
     <div id="offlineBanner" class="banner hidden">
@@ -264,7 +389,7 @@
         <label for="roomCode">Room Code (use a unique code)</label>
         <input id="roomCode" type="text" placeholder="e.g. RB-RIDE-100" value="RB-RIDE-100" />
         <div class="row">
-          <button id="hostBtn" class="btn btn-primary">Host Room</button>
+          <button id="hostBtn" class="btn">Host Room</button>
           <button id="joinBtn" class="btn">Join Room</button>
         </div>
       </div>
@@ -279,6 +404,17 @@
         <textarea id="lanSdpIn" rows="3" style="margin-top:8px;" placeholder="Paste rider's SDP here"></textarea>
         <button id="lanSetRemote" class="btn" style="width:100%;margin-top:8px;">3. Connect Remote SDP</button>
       </div>
+    </div>
+
+    <!-- Visible to ALL riders (Host, Joiners, and LAN) -->
+    <div class="card">
+      <div class="roster-header">
+        <span>Riders in Room</span>
+        <span id="rosterCount" class="roster-count">0</span>
+      </div>
+      <ul id="rosterList" class="roster-list">
+        <li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>
+      </ul>
     </div>
 
     <div class="card ptt-wrap">
@@ -321,6 +457,16 @@
   </footer>
 
   <script>
+    const STORAGE_NAME_KEY = 'motocom_rider_name';
+    const nameModal = document.getElementById('nameModal');
+    const riderNameInput = document.getElementById('riderNameInput');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+    const riderChip = document.getElementById('riderChip');
+    const hostBtn = document.getElementById('hostBtn');
+    const joinBtn = document.getElementById('joinBtn');
+    const rosterList = document.getElementById('rosterList');
+    const rosterCount = document.getElementById('rosterCount');
+
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
     const offlineBanner = document.getElementById('offlineBanner');
@@ -336,11 +482,113 @@
     const canvas = document.getElementById('viz');
     const ctx = canvas.getContext('2d');
 
-    let peer = null, activeCall = null, lanPc = null;
+    let peer = null, activeCall = null, lanPc = null, lanDc = null;
     let audioCtx = null, processedStream = null, gainNode = null, analyser = null;
     let isTalking = false, openMic = false, wakeLock = null, statsTimer = null;
+    let dataConns = [];
+    let roster = []; // [{ id, name, role }]
+    let myPeerId = null;
 
     const ICE_SERVERS = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+    // Rider Name Persistence
+    function getRiderName() {
+      return (localStorage.getItem(STORAGE_NAME_KEY) || '').trim();
+    }
+
+    function updateRiderChip() {
+      riderChip.textContent = getRiderName() || 'Set Name';
+    }
+
+    function showNameModal() {
+      riderNameInput.value = getRiderName();
+      nameModal.classList.remove('hidden');
+      setTimeout(() => riderNameInput.focus(), 50);
+    }
+
+    function requireRiderName() {
+      const name = getRiderName();
+      if (!name) {
+        showNameModal();
+        return null;
+      }
+      return name;
+    }
+
+    saveNameBtn.addEventListener('click', () => {
+      const val = riderNameInput.value.trim();
+      if (!val) {
+        riderNameInput.focus();
+        return;
+      }
+      localStorage.setItem(STORAGE_NAME_KEY, val);
+      updateRiderChip();
+      nameModal.classList.add('hidden');
+    });
+
+    riderNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveNameBtn.click();
+    });
+
+    riderChip.addEventListener('click', showNameModal);
+
+    updateRiderChip();
+    if (!getRiderName()) showNameModal();
+
+    // Active button focus state for Host / Join
+    function setActiveRoleButton(role) {
+      if (role === 'host') {
+        hostBtn.classList.add('role-active');
+        hostBtn.classList.remove('role-inactive');
+        joinBtn.classList.remove('role-active');
+        joinBtn.classList.add('role-inactive');
+      } else if (role === 'join') {
+        joinBtn.classList.add('role-active');
+        joinBtn.classList.remove('role-inactive');
+        hostBtn.classList.remove('role-active');
+        hostBtn.classList.add('role-inactive');
+      } else {
+        hostBtn.classList.remove('role-active', 'role-inactive');
+        joinBtn.classList.remove('role-active', 'role-inactive');
+      }
+    }
+
+    // Roster rendering
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderRoster() {
+      rosterCount.textContent = roster.length;
+      if (!roster.length) {
+        rosterList.innerHTML = '<li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>';
+        return;
+      }
+      rosterList.innerHTML = roster.map(r => {
+        const isMe = myPeerId && r.id === myPeerId;
+        return `
+          <li class="roster-item">
+            <span class="roster-name">
+              <span class="roster-dot"></span>
+              ${escapeHtml(r.name)}${isMe ? '<span class="roster-you">(You)</span>' : ''}
+            </span>
+            <span class="roster-role">${escapeHtml(r.role)}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function broadcastRoster() {
+      const payload = { type: 'roster', roster };
+      dataConns.forEach(c => {
+        if (c.open) {
+          try { c.send(payload); } catch (_) {}
+        }
+      });
+      renderRoster();
+    }
 
     function setStatus(state, text) {
       statusDot.className = 'status-dot ' + state;
@@ -454,14 +702,53 @@
     // Online PeerJS
     function sanitizeCode(c) { return c.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
 
-    document.getElementById('hostBtn').addEventListener('click', async () => {
+    hostBtn.addEventListener('click', async () => {
+      const myName = requireRiderName();
+      if (!myName) return;
       const code = sanitizeCode(document.getElementById('roomCode').value);
       if (!code) return alert('Enter a room code.');
+
+      setActiveRoleButton('host');
+      hostBtn.focus();
+
       const stream = await ensureAudio();
       if (peer) peer.destroy();
+      dataConns = [];
+      myPeerId = 'motocom-' + code;
+      roster = [{ id: myPeerId, name: myName, role: 'Host' }];
+      renderRoster();
+
       setStatus('connecting', 'Hosting...');
-      peer = new Peer('motocom-' + code, { config: ICE_SERVERS });
-      peer.on('open', () => setStatus('connecting', 'Waiting...'));
+      peer = new Peer(myPeerId, { config: ICE_SERVERS });
+
+      peer.on('open', id => {
+        myPeerId = id;
+        setStatus('connecting', 'Waiting...');
+        renderRoster();
+      });
+
+      peer.on('connection', conn => {
+        dataConns.push(conn);
+        conn.on('open', () => {
+          // Send current roster right away so joiner sees who's already here
+          try { conn.send({ type: 'roster', roster }); } catch (_) {}
+        });
+        conn.on('data', data => {
+          if (data && data.type === 'join') {
+            roster = roster.filter(r => r.id !== conn.peer);
+            roster.push({ id: conn.peer, name: data.name || 'Rider', role: 'Rider' });
+            broadcastRoster();
+          } else if (data && data.type === 'request-roster') {
+            try { conn.send({ type: 'roster', roster }); } catch (_) {}
+          }
+        });
+        conn.on('close', () => {
+          dataConns = dataConns.filter(c => c !== conn);
+          roster = roster.filter(r => r.id !== conn.peer);
+          broadcastRoster();
+        });
+      });
+
       peer.on('call', call => {
         activeCall = call;
         call.answer(stream);
@@ -474,15 +761,47 @@
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
     });
 
-    document.getElementById('joinBtn').addEventListener('click', async () => {
+    joinBtn.addEventListener('click', async () => {
+      const myName = requireRiderName();
+      if (!myName) return;
       const code = sanitizeCode(document.getElementById('roomCode').value);
       if (!code) return alert('Enter a room code.');
+
+      setActiveRoleButton('join');
+      joinBtn.focus();
+
       const stream = await ensureAudio();
       if (peer) peer.destroy();
+      dataConns = [];
+      myPeerId = 'me';
+      roster = [{ id: myPeerId, name: myName, role: 'Joining' }];
+      renderRoster();
+
       setStatus('connecting', 'Joining...');
       peer = new Peer({ config: ICE_SERVERS });
-      peer.on('open', () => {
-        const call = peer.call('motocom-' + code, stream);
+      peer.on('open', id => {
+        myPeerId = id;
+        roster = [{ id: myPeerId, name: myName, role: 'Rider' }];
+        renderRoster();
+
+        const hostId = 'motocom-' + code;
+        const conn = peer.connect(hostId, { reliable: true });
+        dataConns.push(conn);
+        conn.on('open', () => {
+          conn.send({ type: 'join', name: myName });
+          conn.send({ type: 'request-roster' });
+        });
+        conn.on('data', data => {
+          if (data && data.type === 'roster' && Array.isArray(data.roster)) {
+            roster = data.roster;
+            renderRoster();
+          }
+        });
+        conn.on('close', () => {
+          setStatus('offline', 'Host Left');
+        });
+
+        const call = peer.call(hostId, stream);
         activeCall = call;
         call.on('stream', s => {
           remoteAudio.srcObject = s;
@@ -493,7 +812,26 @@
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
     });
 
-    // Offline Hotspot LAN (manual SDP, no external ICE)
+    // Offline Hotspot LAN (manual SDP + RTCDataChannel roster sync)
+    function bindLanDataChannel(dc, myName, role) {
+      lanDc = dc;
+      dc.onopen = () => {
+        try {
+          dc.send(JSON.stringify({ type: 'lan-hello', id: myPeerId, name: myName, role }));
+        } catch (_) {}
+      };
+      dc.onmessage = (evt) => {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === 'lan-hello') {
+            roster = roster.filter(r => r.id !== msg.id);
+            roster.push({ id: msg.id, name: msg.name, role: msg.role });
+            renderRoster();
+          }
+        } catch (_) {}
+      };
+    }
+
     async function initLanPc() {
       const stream = await ensureAudio();
       lanPc = new RTCPeerConnection({ iceServers: [] });
@@ -513,7 +851,14 @@
     }
 
     document.getElementById('lanCreateOffer').addEventListener('click', async () => {
+      const myName = requireRiderName();
+      if (!myName) return;
+      myPeerId = 'lan-host';
       const pc = await initLanPc();
+      const dc = pc.createDataChannel('motocom-roster');
+      bindLanDataChannel(dc, myName, 'Host');
+      roster = [{ id: myPeerId, name: myName, role: 'Host' }];
+      renderRoster();
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
       pc.onicecandidate = e => {
@@ -523,9 +868,15 @@
     });
 
     document.getElementById('lanCreateAnswer').addEventListener('click', async () => {
+      const myName = requireRiderName();
+      if (!myName) return;
       const raw = document.getElementById('lanSdpIn').value.trim();
       if (!raw) return alert('Paste host offer SDP first.');
+      myPeerId = 'lan-rider';
       const pc = await initLanPc();
+      pc.ondatachannel = (evt) => bindLanDataChannel(evt.channel, myName, 'Rider');
+      roster = [{ id: myPeerId, name: myName, role: 'Rider' }];
+      renderRoster();
       await pc.setRemoteDescription(JSON.parse(raw));
       const answer = await pc.createAnswer();
       await pc.setLocalDescription(answer);
@@ -559,10 +910,17 @@
 
     document.getElementById('hangupBtn').addEventListener('click', () => {
       clearInterval(statsTimer);
+      dataConns.forEach(c => { try { c.close(); } catch (_) {} });
+      dataConns = [];
+      if (lanDc) { try { lanDc.close(); } catch (_) {} lanDc = null; }
       if (activeCall) activeCall.close();
       if (peer) peer.destroy();
       if (lanPc) lanPc.close();
       peer = activeCall = lanPc = null;
+      myPeerId = null;
+      roster = [];
+      renderRoster();
+      setActiveRoleButton(null);
       rttVal.textContent = '--';
       setStatus('', 'Idle');
     });

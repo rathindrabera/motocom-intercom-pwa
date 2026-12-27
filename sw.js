@@ -1,4 +1,4 @@
-const CACHE_NAME = "motocom-v2";
+const CACHE_NAME = "motocom-v4";
 const ASSETS = [
   "/motocom-intercom-pwa/",
   "/motocom-intercom-pwa/index.html",
