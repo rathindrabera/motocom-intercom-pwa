@@ -6,24 +6,12 @@
 
 ---
 
-## Purpose
-Dedicated helmet intercom hardware can be expensive and ecosystem-locked, while standard calling apps don't always suit glove-friendly riding controls. MotoCom gives riders a quick, installable browser-based intercom with no app-store install required.
-
 ## Key Features
+- **Rider Name & Shared Room Roster:** Prompts for your name on first visit (stored in `localStorage`) and shows the live list of everyone in the room to **both** the host and all joined riders (with a `(You)` tag). Also syncs rider names over `RTCDataChannel` in Hotspot LAN mode.
 - **Cross-Platform PWA:** Runs on Android Chrome and iOS Safari; installable via `manifest.webmanifest`, `sw.js`, and 192×192 / 512×512 PNG icons.
-- **Glove-Friendly Riding UI:** Dark-mode interface with large Push-to-Talk (PTT) and Open-Mic controls.
-- **Online WebRTC Mode:** Uses PeerJS signaling and Google's public STUN server (`stun.l.google.com:19302`) for direct peer-to-peer audio via a shared room code.
-- **Offline Hotspot / LAN Fallback:** Manual SDP exchange when mobile data is unavailable and both phones share a local hotspot.
-- **Built-in Audio DSP & Recovery:** 180 Hz high-pass wind filter, gain control, dynamics compressor, live RTT stats, and automatic ICE restart watchdogs.
-- **Ride Utilities:** Screen Wake Lock support and an editable emergency `tel:` call button.
-
----
-
-## Setup & Deployment (GitHub Pages)
-1. Upload `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, and `README.md` to the root of your `motocom-intercom-pwa` repository.
-2. In GitHub, go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
-4. Wait ~1–2 minutes and open `https://rathindrabera.github.io/motocom-intercom-pwa/`.
+- **Glove-Friendly Riding UI:** Dark-mode interface with large Push-to-Talk (PTT), Open-Mic controls, and clear active focus states on Host / Join buttons.
+- **Online WebRTC Mode:** Uses PeerJS signaling and Google's public STUN server (`stun.l.google.com:19302`).
+- **Offline Hotspot / LAN Fallback:** Manual SDP exchange when mobile data is unavailable.
 
 ---
 
