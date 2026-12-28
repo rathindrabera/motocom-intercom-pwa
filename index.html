@@ -24,6 +24,7 @@
       --magenta: #FF00FF;
       --violet: #7F00FF;
       --ok: #00e676;
+      --spotify: #1DB954;
       --warn: #ffb300;
       --danger: #ff3d57;
       --border: rgba(255, 255, 255, 0.08);
@@ -234,6 +235,183 @@
       color: var(--muted);
       box-shadow: none;
     }
+
+    /* Spotify-style Now Playing Music Deck */
+    .spotify-card {
+      background: linear-gradient(145deg, #1b112c 0%, #101815 100%);
+      border: 1px solid rgba(29, 185, 84, 0.28);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .sp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .sp-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--spotify);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--spotify);
+      box-shadow: 0 0 8px var(--spotify);
+    }
+    .sp-dot.paused { background: var(--muted); box-shadow: none; }
+    .sp-add-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sp-add-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .sp-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sp-art {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7F00FF 0%, #FF00FF 55%, #1DB954 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+    .sp-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .sp-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sp-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .sp-icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .sp-icon-btn:active { transform: scale(0.93); }
+    .sp-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #090611;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .sp-play-btn:active { transform: scale(0.94); }
+    .sp-play-btn:disabled,
+    .sp-icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .sp-progress-wrap {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .sp-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .sp-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--spotify);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+    .sp-bottom {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .sp-vol {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+    .sp-vol input[type="range"] {
+      flex: 1;
+      accent-color: var(--spotify);
+    }
+    .sp-duck {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sp-duck input { accent-color: var(--spotify); }
+
     .roster-header {
       display: flex;
       align-items: center;
@@ -492,6 +670,71 @@
       </div>
     </div>
 
+    <!-- Spotify-style Now Playing Music Deck -->
+    <div class="spotify-card" id="spotifyCard">
+      <div class="sp-top">
+        <span class="sp-badge"><span id="spDot" class="sp-dot paused"></span><span id="spBadgeText">Now Playing</span></span>
+        <label class="sp-add-btn" for="musicFileInput" style="margin:0;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Tracks
+        </label>
+        <input id="musicFileInput" type="file" accept="audio/*" multiple class="hidden" />
+      </div>
+
+      <div class="sp-main">
+        <div class="sp-art">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="sp-meta">
+          <div id="spTitle" class="sp-title">No track selected</div>
+          <div id="spSub" class="sp-sub">Pick MP3/audio files to stream to room</div>
+        </div>
+        <div class="sp-controls">
+          <button id="spPlayPauseBtn" class="sp-play-btn" type="button" aria-label="Play or Pause" disabled>
+            <svg id="spPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+            <svg id="spPauseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+          <button id="spNextBtn" class="sp-icon-btn" type="button" aria-label="Next Track" title="Next Track" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,5 15,12 5,19"></polygon>
+              <rect x="17" y="5" width="2.5" height="14" rx="1"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sp-progress-wrap">
+        <span id="spCurTime">0:00</span>
+        <div id="spProgressBar" class="sp-progress-bar">
+          <div id="spProgressFill" class="sp-progress-fill"></div>
+        </div>
+        <span id="spDurTime">0:00</span>
+      </div>
+
+      <div class="sp-bottom">
+        <div class="sp-vol">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <input id="musicVolSlider" type="range" min="0" max="1" step="0.05" value="0.6" />
+        </div>
+        <label class="sp-duck" style="margin:0;">
+          <input id="duckToggle" type="checkbox" checked />
+          Voice Duck
+        </label>
+      </div>
+    </div>
+
     <div class="card">
       <div class="roster-header">
         <span>Riders in Room</span>
@@ -534,6 +777,7 @@
     </div>
 
     <audio id="remoteAudio" autoplay playsinline></audio>
+    <audio id="musicPlayer" playsinline></audio>
   </div>
 
   <footer>
@@ -559,6 +803,24 @@
     const rosterList = document.getElementById('rosterList');
     const rosterCount = document.getElementById('rosterCount');
 
+    // Spotify Music Deck elements
+    const musicFileInput = document.getElementById('musicFileInput');
+    const musicPlayer = document.getElementById('musicPlayer');
+    const spDot = document.getElementById('spDot');
+    const spBadgeText = document.getElementById('spBadgeText');
+    const spTitle = document.getElementById('spTitle');
+    const spSub = document.getElementById('spSub');
+    const spPlayPauseBtn = document.getElementById('spPlayPauseBtn');
+    const spPlayIcon = document.getElementById('spPlayIcon');
+    const spPauseIcon = document.getElementById('spPauseIcon');
+    const spNextBtn = document.getElementById('spNextBtn');
+    const spCurTime = document.getElementById('spCurTime');
+    const spDurTime = document.getElementById('spDurTime');
+    const spProgressBar = document.getElementById('spProgressBar');
+    const spProgressFill = document.getElementById('spProgressFill');
+    const musicVolSlider = document.getElementById('musicVolSlider');
+    const duckToggle = document.getElementById('duckToggle');
+
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
     const offlineBanner = document.getElementById('offlineBanner');
@@ -575,13 +837,19 @@
     const ctx = canvas.getContext('2d');
 
     let peer = null, activeCall = null, lanPc = null, lanDc = null;
-    let audioCtx = null, processedStream = null, gainNode = null, analyser = null;
+    let audioCtx = null, processedStream = null, destNode = null;
+    let gainNode = null, analyser = null;
+    let musicSourceNode = null, musicGainNode = null;
     let isTalking = false, openMic = false, wakeLock = null, statsTimer = null;
     let dataConns = [];
     let roster = [];
     let myPeerId = null;
     let isHostRole = false;
     let hostPin = '';
+
+    // Playlist state
+    let playlist = []; // [{ name, url }]
+    let currentTrackIndex = -1;
 
     const ICE_SERVERS = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
@@ -738,7 +1006,6 @@
         rosterList.innerHTML = '<li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>';
         return;
       }
-      // Count normalized names so duplicate tags appear only when needed
       const nameCounts = {};
       roster.forEach(r => {
         const key = String(r.name || '').trim().toLowerCase();
@@ -786,6 +1053,27 @@
       else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
     });
 
+    function connectMusicToGraph() {
+      if (!audioCtx || !destNode || musicSourceNode) return;
+      try {
+        musicSourceNode = audioCtx.createMediaElementSource(musicPlayer);
+        musicGainNode = audioCtx.createGain();
+        musicGainNode.gain.value = parseFloat(musicVolSlider.value);
+        // Music bypasses the 180Hz high-pass wind filter to preserve bass
+        musicSourceNode.connect(musicGainNode);
+        musicGainNode.connect(destNode);
+        musicGainNode.connect(audioCtx.destination);
+      } catch (_) {}
+    }
+
+    function applyMusicDucking() {
+      if (!musicGainNode || !audioCtx) return;
+      const baseVol = parseFloat(musicVolSlider.value);
+      const ducked = duckToggle.checked && (openMic || isTalking);
+      const target = ducked ? baseVol * 0.2 : baseVol;
+      musicGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.08);
+    }
+
     async function ensureAudio() {
       if (processedStream) return processedStream;
       const raw = await navigator.mediaDevices.getUserMedia({
@@ -801,13 +1089,14 @@
       const comp = audioCtx.createDynamicsCompressor();
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 64;
-      const dest = audioCtx.createMediaStreamDestination();
+      destNode = audioCtx.createMediaStreamDestination();
       src.connect(hp);
       hp.connect(gainNode);
       gainNode.connect(comp);
       comp.connect(analyser);
-      analyser.connect(dest);
-      processedStream = dest.stream;
+      analyser.connect(destNode);
+      connectMusicToGraph();
+      processedStream = destNode.stream;
       setMicEnabled(openMic || isTalking);
       drawViz();
       requestWakeLock();
@@ -819,7 +1108,124 @@
       processedStream.getAudioTracks().forEach(t => t.enabled = on);
       pttBtn.classList.toggle('talking', on);
       pttBtn.innerHTML = openMic ? 'OPEN<br/>MIC' : (on ? 'TALKING' : 'HOLD TO<br/>TALK');
+      applyMusicDucking();
     }
+
+    // Spotify Music Deck Logic
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateSpotifyUI(title, sub, playing) {
+      if (title !== undefined) spTitle.textContent = title;
+      if (sub !== undefined) spSub.textContent = sub;
+      spDot.classList.toggle('paused', !playing);
+      spPlayIcon.classList.toggle('hidden', playing);
+      spPauseIcon.classList.toggle('hidden', !playing);
+      spBadgeText.textContent = playing ? 'Now Playing' : 'Paused';
+    }
+
+    function broadcastMusicStatus(playing) {
+      if (currentTrackIndex < 0 || !playlist[currentTrackIndex]) return;
+      const trackName = playlist[currentTrackIndex].name;
+      const sender = getRiderName() || 'Rider';
+      const msg = { type: 'music-status', title: trackName, by: sender, playing };
+      dataConns.forEach(c => {
+        if (c.open) {
+          try { c.send(msg); } catch (_) {}
+        }
+      });
+      if (lanDc && lanDc.readyState === 'open') {
+        try { lanDc.send(JSON.stringify(msg)); } catch (_) {}
+      }
+    }
+
+    function loadTrack(index, autoplay) {
+      if (!playlist.length) return;
+      currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
+      const track = playlist[currentTrackIndex];
+      musicPlayer.src = track.url;
+      spPlayPauseBtn.disabled = false;
+      spNextBtn.disabled = playlist.length < 1;
+      updateSpotifyUI(track.name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Streaming locally`, false);
+      if (autoplay) {
+        playCurrentTrack();
+      }
+    }
+
+    async function playCurrentTrack() {
+      if (currentTrackIndex < 0) return;
+      try {
+        if (audioCtx && audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
+        await musicPlayer.play();
+        updateSpotifyUI(playlist[currentTrackIndex].name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Live in room`, true);
+        broadcastMusicStatus(true);
+      } catch (_) {}
+    }
+
+    musicFileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const newItems = files.map(f => ({
+        name: f.name.replace(/\.[^/.]+$/, ''),
+        url: URL.createObjectURL(f)
+      }));
+      const wasEmpty = playlist.length === 0;
+      playlist = playlist.concat(newItems);
+      if (wasEmpty) {
+        loadTrack(0, false);
+      } else {
+        spSub.textContent = `Track ${currentTrackIndex + 1} of ${playlist.length} • Queued`;
+      }
+      e.target.value = '';
+    });
+
+    spPlayPauseBtn.addEventListener('click', () => {
+      if (currentTrackIndex < 0) return;
+      if (musicPlayer.paused) {
+        playCurrentTrack();
+      } else {
+        musicPlayer.pause();
+        updateSpotifyUI(playlist[currentTrackIndex].name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Paused`, false);
+        broadcastMusicStatus(false);
+      }
+    });
+
+    spNextBtn.addEventListener('click', () => {
+      if (!playlist.length) return;
+      loadTrack(currentTrackIndex + 1, !musicPlayer.paused || true);
+    });
+
+    musicPlayer.addEventListener('ended', () => {
+      if (playlist.length > 1) {
+        loadTrack(currentTrackIndex + 1, true);
+      } else {
+        updateSpotifyUI(playlist[currentTrackIndex].name, 'Track ended', false);
+        broadcastMusicStatus(false);
+      }
+    });
+
+    musicPlayer.addEventListener('timeupdate', () => {
+      spCurTime.textContent = formatTime(musicPlayer.currentTime);
+      spDurTime.textContent = formatTime(musicPlayer.duration);
+      const pct = musicPlayer.duration ? (musicPlayer.currentTime / musicPlayer.duration) * 100 : 0;
+      spProgressFill.style.width = `${pct}%`;
+    });
+
+    spProgressBar.addEventListener('click', (e) => {
+      if (!musicPlayer.duration) return;
+      const rect = spProgressBar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      musicPlayer.currentTime = ratio * musicPlayer.duration;
+    });
+
+    musicVolSlider.addEventListener('input', applyMusicDucking);
+    duckToggle.addEventListener('change', applyMusicDucking);
 
     gainSlider.addEventListener('input', () => {
       gainLabel.textContent = gainSlider.value + 'x';
@@ -881,6 +1287,14 @@
 
     function sanitizeCode(c) { return c.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
 
+    function handleIncomingMusicStatus(data) {
+      if (!data || data.type !== 'music-status') return;
+      // Show remote rider's track in the Spotify deck if we aren't actively playing our own
+      if (musicPlayer.paused) {
+        updateSpotifyUI(data.title || 'Unknown track', `Playing from ${data.by || 'Rider'}`, !!data.playing);
+      }
+    }
+
     hostBtn.addEventListener('click', async () => {
       const myName = requireRiderName();
       if (!myName) return;
@@ -931,6 +1345,13 @@
           } else if (data.type === 'request-roster') {
             if (hostPin && (data.pin || '') !== hostPin) return;
             try { conn.send({ type: 'roster', roster }); } catch (_) {}
+          } else if (data.type === 'music-status') {
+            handleIncomingMusicStatus(data);
+            dataConns.forEach(c => {
+              if (c !== conn && c.open) {
+                try { c.send(data); } catch (_) {}
+              }
+            });
           }
         });
         conn.on('close', () => {
@@ -999,6 +1420,8 @@
           if (data && data.type === 'roster' && Array.isArray(data.roster)) {
             roster = data.roster;
             renderRoster();
+          } else if (data && data.type === 'music-status') {
+            handleIncomingMusicStatus(data);
           }
         });
         conn.on('close', () => {
@@ -1038,6 +1461,8 @@
               entry.name = (msg.name || 'Rider').trim().slice(0, 24) || 'Rider';
               renderRoster();
             }
+          } else if (msg.type === 'music-status') {
+            handleIncomingMusicStatus(msg);
           }
         } catch (_) {}
       };
