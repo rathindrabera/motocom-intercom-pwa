@@ -145,6 +145,34 @@
       margin-bottom: 6px;
     }
     .field-gap { margin-top: 10px; }
+    .pin-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pin-wrap input {
+      padding-right: 44px;
+    }
+    .pin-toggle {
+      position: absolute;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .pin-toggle:hover,
+    .pin-toggle:focus-visible {
+      color: var(--magenta);
+      outline: none;
+    }
     input[type="text"], input[type="password"], input[type="tel"], textarea {
       width: 100%;
       background: var(--surface-2);
@@ -173,6 +201,23 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--violet), var(--magenta));
       border-color: transparent;
+    }
+    .btn-share {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(127, 0, 255, 0.16);
+      border: 1px solid rgba(255, 0, 255, 0.45);
+      color: #f5d0fe;
+    }
+    .btn-share:hover,
+    .btn-share:focus-visible {
+      background: rgba(127, 0, 255, 0.3);
+      border-color: var(--magenta);
+      outline: none;
     }
     .btn-danger { background: rgba(255, 61, 87, 0.2); border-color: var(--danger); color: #ff8a9b; }
     .btn:active { transform: scale(0.98); }
@@ -234,6 +279,15 @@
       border-radius: 50%;
       background: var(--ok);
       box-shadow: 0 0 6px var(--ok);
+    }
+    .roster-tag {
+      font-size: 0.68rem;
+      font-family: monospace;
+      color: #c4b5fd;
+      background: rgba(127, 0, 255, 0.22);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
     }
     .roster-you {
       font-size: 0.68rem;
@@ -395,12 +449,35 @@
         <label for="roomCode">Room Code (use a unique code)</label>
         <input id="roomCode" type="text" placeholder="e.g. RB-RIDE-100" value="RB-RIDE-100" />
         <label for="roomPin" class="field-gap">Room PIN / Passphrase (optional lock)</label>
-        <input id="roomPin" type="password" inputmode="numeric" maxlength="24" placeholder="e.g. 4829 (leave blank for open)" />
+        <div class="pin-wrap">
+          <input id="roomPin" type="password" inputmode="numeric" maxlength="24" placeholder="e.g. 4829 (leave blank for open)" />
+          <button id="togglePinBtn" class="pin-toggle" type="button" aria-label="Show PIN" title="Show PIN">
+            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg id="eyeOffIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
         <div class="row">
           <button id="hostBtn" class="btn">Host Room</button>
           <button id="joinBtn" class="btn">Join Room</button>
         </div>
-        <div class="auth-note">Audio &amp; roster are encrypted peer-to-peer via WebRTC DTLS-SRTP. Adding a PIN blocks unauthorized riders from connecting.</div>
+        <button id="shareRoomBtn" class="btn btn-share" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="shareBtnLabel">Share Room Link</span>
+        </button>
+        <div class="auth-note">Audio &amp; roster are encrypted peer-to-peer via WebRTC DTLS-SRTP. Sharing sends only the room link — share the PIN separately.</div>
       </div>
 
       <div id="lanPanel" class="hidden" style="margin-top:12px;">
@@ -470,7 +547,13 @@
     const riderNameInput = document.getElementById('riderNameInput');
     const saveNameBtn = document.getElementById('saveNameBtn');
     const riderChip = document.getElementById('riderChip');
+    const roomCodeInput = document.getElementById('roomCode');
     const roomPinInput = document.getElementById('roomPin');
+    const togglePinBtn = document.getElementById('togglePinBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const eyeOffIcon = document.getElementById('eyeOffIcon');
+    const shareRoomBtn = document.getElementById('shareRoomBtn');
+    const shareBtnLabel = document.getElementById('shareBtnLabel');
     const hostBtn = document.getElementById('hostBtn');
     const joinBtn = document.getElementById('joinBtn');
     const rosterList = document.getElementById('rosterList');
@@ -497,9 +580,59 @@
     let dataConns = [];
     let roster = [];
     let myPeerId = null;
+    let isHostRole = false;
     let hostPin = '';
 
     const ICE_SERVERS = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+    // Auto-fill Room Code from shared URL (?room=...) — PIN is intentionally NOT in the link
+    const urlRoom = new URLSearchParams(window.location.search).get('room');
+    if (urlRoom) {
+      roomCodeInput.value = urlRoom.trim();
+    }
+
+    // Share Room Link (without PIN)
+    shareRoomBtn.addEventListener('click', async () => {
+      const code = roomCodeInput.value.trim();
+      if (!code) {
+        roomCodeInput.focus();
+        return alert('Enter a room code first.');
+      }
+      const shareUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(code)}`;
+      const shareData = {
+        title: 'MotoCom Bike Intercom',
+        text: `Join my MotoCom ride room (${code}). Ask me for the PIN if locked.`,
+        url: shareUrl
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        shareBtnLabel.textContent = 'Room Link Copied!';
+        setTimeout(() => { shareBtnLabel.textContent = 'Share Room Link'; }, 2000);
+      } catch (_) {
+        prompt('Copy this room link (PIN not included):', shareUrl);
+      }
+    });
+
+    // Show / Hide PIN toggle
+    togglePinBtn.addEventListener('click', () => {
+      const showing = roomPinInput.type === 'text';
+      roomPinInput.type = showing ? 'password' : 'text';
+      eyeIcon.classList.toggle('hidden', !showing);
+      eyeOffIcon.classList.toggle('hidden', showing);
+      const label = showing ? 'Show PIN' : 'Hide PIN';
+      togglePinBtn.setAttribute('aria-label', label);
+      togglePinBtn.setAttribute('title', label);
+    });
 
     function getRiderName() {
       return (localStorage.getItem(STORAGE_NAME_KEY) || '').trim();
@@ -524,6 +657,32 @@
       return name;
     }
 
+    function broadcastNameChange(newName) {
+      if (isHostRole && myPeerId) {
+        const entry = roster.find(r => r.id === myPeerId);
+        if (entry) {
+          entry.name = newName;
+          broadcastRoster();
+        }
+      } else if (dataConns.length) {
+        dataConns.forEach(c => {
+          if (c.open) {
+            try { c.send({ type: 'rename', name: newName, pin: roomPinInput.value.trim() }); } catch (_) {}
+          }
+        });
+      }
+      if (lanDc && lanDc.readyState === 'open' && myPeerId) {
+        const entry = roster.find(r => r.id === myPeerId);
+        if (entry) {
+          entry.name = newName;
+          renderRoster();
+        }
+        try {
+          lanDc.send(JSON.stringify({ type: 'lan-rename', id: myPeerId, name: newName }));
+        } catch (_) {}
+      }
+    }
+
     saveNameBtn.addEventListener('click', () => {
       const val = riderNameInput.value.trim();
       if (!val) {
@@ -533,6 +692,7 @@
       localStorage.setItem(STORAGE_NAME_KEY, val);
       updateRiderChip();
       nameModal.classList.add('hidden');
+      broadcastNameChange(val);
     });
 
     riderNameInput.addEventListener('keydown', (e) => {
@@ -567,19 +727,33 @@
       }[s]));
     }
 
+    function shortTag(id) {
+      const clean = String(id || '').replace(/[^a-zA-Z0-9]/g, '');
+      return '#' + (clean.slice(-4) || 'peer');
+    }
+
     function renderRoster() {
       rosterCount.textContent = roster.length;
       if (!roster.length) {
         rosterList.innerHTML = '<li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>';
         return;
       }
+      // Count normalized names so duplicate tags appear only when needed
+      const nameCounts = {};
+      roster.forEach(r => {
+        const key = String(r.name || '').trim().toLowerCase();
+        nameCounts[key] = (nameCounts[key] || 0) + 1;
+      });
+
       rosterList.innerHTML = roster.map(r => {
         const isMe = myPeerId && r.id === myPeerId;
+        const key = String(r.name || '').trim().toLowerCase();
+        const dupTag = nameCounts[key] > 1 ? `<span class="roster-tag">${escapeHtml(shortTag(r.id))}</span>` : '';
         return `
           <li class="roster-item">
             <span class="roster-name">
               <span class="roster-dot"></span>
-              ${escapeHtml(r.name)}${isMe ? '<span class="roster-you">(You)</span>' : ''}
+              ${escapeHtml(r.name)}${dupTag}${isMe ? '<span class="roster-you">(You)</span>' : ''}
             </span>
             <span class="roster-role">${escapeHtml(r.role)}</span>
           </li>
@@ -707,14 +881,14 @@
 
     function sanitizeCode(c) { return c.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
 
-    // Online PeerJS with optional Room PIN check before answering calls or adding to roster
     hostBtn.addEventListener('click', async () => {
       const myName = requireRiderName();
       if (!myName) return;
-      const code = sanitizeCode(document.getElementById('roomCode').value);
+      const code = sanitizeCode(roomCodeInput.value);
       if (!code) return alert('Enter a room code.');
 
       hostPin = roomPinInput.value.trim();
+      isHostRole = true;
       setActiveRoleButton('host');
       hostBtn.focus();
 
@@ -737,7 +911,8 @@
       peer.on('connection', conn => {
         dataConns.push(conn);
         conn.on('data', data => {
-          if (data && data.type === 'join') {
+          if (!data) return;
+          if (data.type === 'join') {
             if (hostPin && (data.pin || '') !== hostPin) {
               try { conn.send({ type: 'auth-error', message: 'Wrong room PIN.' }); } catch (_) {}
               setTimeout(() => { try { conn.close(); } catch (_) {} }, 150);
@@ -746,7 +921,14 @@
             roster = roster.filter(r => r.id !== conn.peer);
             roster.push({ id: conn.peer, name: data.name || 'Rider', role: 'Rider' });
             broadcastRoster();
-          } else if (data && data.type === 'request-roster') {
+          } else if (data.type === 'rename') {
+            if (hostPin && (data.pin || '') !== hostPin) return;
+            const entry = roster.find(r => r.id === conn.peer);
+            if (entry) {
+              entry.name = (data.name || 'Rider').trim().slice(0, 24) || 'Rider';
+              broadcastRoster();
+            }
+          } else if (data.type === 'request-roster') {
             if (hostPin && (data.pin || '') !== hostPin) return;
             try { conn.send({ type: 'roster', roster }); } catch (_) {}
           }
@@ -778,10 +960,11 @@
     joinBtn.addEventListener('click', async () => {
       const myName = requireRiderName();
       if (!myName) return;
-      const code = sanitizeCode(document.getElementById('roomCode').value);
+      const code = sanitizeCode(roomCodeInput.value);
       if (!code) return alert('Enter a room code.');
 
       const pin = roomPinInput.value.trim();
+      isHostRole = false;
       setActiveRoleButton('join');
       joinBtn.focus();
 
@@ -835,7 +1018,6 @@
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
     });
 
-    // Offline Hotspot LAN (manual SDP + RTCDataChannel roster sync)
     function bindLanDataChannel(dc, myName, role) {
       lanDc = dc;
       dc.onopen = () => {
@@ -850,6 +1032,12 @@
             roster = roster.filter(r => r.id !== msg.id);
             roster.push({ id: msg.id, name: msg.name, role: msg.role });
             renderRoster();
+          } else if (msg.type === 'lan-rename') {
+            const entry = roster.find(r => r.id === msg.id);
+            if (entry) {
+              entry.name = (msg.name || 'Rider').trim().slice(0, 24) || 'Rider';
+              renderRoster();
+            }
           }
         } catch (_) {}
       };
@@ -876,7 +1064,7 @@
     document.getElementById('lanCreateOffer').addEventListener('click', async () => {
       const myName = requireRiderName();
       if (!myName) return;
-      myPeerId = 'lan-host';
+      myPeerId = 'lan-host-' + Math.random().toString(16).slice(2, 6);
       const pc = await initLanPc();
       const dc = pc.createDataChannel('motocom-roster');
       bindLanDataChannel(dc, myName, 'Host');
@@ -895,7 +1083,7 @@
       if (!myName) return;
       const raw = document.getElementById('lanSdpIn').value.trim();
       if (!raw) return alert('Paste host offer SDP first.');
-      myPeerId = 'lan-rider';
+      myPeerId = 'lan-rider-' + Math.random().toString(16).slice(2, 6);
       const pc = await initLanPc();
       pc.ondatachannel = (evt) => bindLanDataChannel(evt.channel, myName, 'Rider');
       roster = [{ id: myPeerId, name: myName, role: 'Rider' }];
@@ -940,6 +1128,7 @@
       if (lanPc) lanPc.close();
       peer = activeCall = lanPc = null;
       myPeerId = null;
+      isHostRole = false;
       hostPin = '';
       roster = [];
       renderRoster();
