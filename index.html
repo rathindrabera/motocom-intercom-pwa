@@ -16,9 +16,9 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #090611;
-      --surface: #130d21;
-      --surface-2: #1c1330;
+      --bg: #0A0A0A;
+      --surface: #14101f;
+      --surface-2: #1f1733;
       --text: #f5f3ff;
       --muted: #9e97b8;
       --magenta: #FF00FF;
@@ -27,18 +27,18 @@
       --spotify: #1DB954;
       --warn: #ffb300;
       --danger: #ff3d57;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1f0e3a 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #1d0e36 0%, var(--bg) 55%);
       color: var(--text);
       display: flex;
       flex-direction: column;
-      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
     }
     .app {
       width: 100%;
@@ -48,148 +48,110 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding: 16px 0;
+      padding: 12px 0 8px;
     }
+
+    /* Clean Top Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.3px;
+      font-size: 1.2rem;
+      letter-spacing: 0.2px;
     }
     .brand-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--magenta), var(--violet));
-      box-shadow: 0 0 12px var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
     }
-    .header-right {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .rider-chip {
-      font-size: 0.72rem;
+    .chip {
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(127, 0, 255, 0.2);
-      border: 1px solid rgba(255, 0, 255, 0.35);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
       cursor: pointer;
-      max-width: 110px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 125px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .chip.setup-btn {
+      background: rgba(127, 0, 255, 0.2);
+      border-color: rgba(255, 0, 255, 0.35);
     }
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--muted);
+      flex-shrink: 0;
     }
     .status-dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
     .status-dot.connecting { background: var(--warn); }
     .status-dot.offline { background: var(--danger); }
-    .card {
+
+    /* Glove-friendly Quick Room Bar */
+    .quick-room {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .qr-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .qr-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .qr-code {
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-meta {
+      font-size: 0.72rem;
+      color: var(--ok);
+      margin-top: 1px;
+    }
+    .qr-actions {
+      display: flex;
       gap: 8px;
-      background: var(--surface-2);
-      padding: 5px;
-      border-radius: 12px;
+      flex-shrink: 0;
     }
-    .tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 9px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, var(--violet), var(--magenta));
-      color: #fff;
-    }
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .field-gap { margin-top: 10px; }
-    .pin-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .pin-wrap input {
-      padding-right: 44px;
-    }
-    .pin-toggle {
-      position: absolute;
-      right: 6px;
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      cursor: pointer;
-      padding: 0;
-    }
-    .pin-toggle:hover,
-    .pin-toggle:focus-visible {
-      color: var(--magenta);
-      outline: none;
-    }
-    input[type="text"], input[type="password"], input[type="tel"], textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 11px 12px;
-      border-radius: 12px;
-      outline: none;
-    }
-    input:focus, textarea:focus { border-color: var(--magenta); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .btn {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 14px;
       font-family: inherit;
       font-weight: 600;
@@ -197,232 +159,117 @@
       color: #fff;
       cursor: pointer;
       background: var(--surface-2);
-      transition: transform 0.12s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
     }
+    .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, var(--violet), var(--magenta));
       border-color: transparent;
     }
-    .btn-share {
-      width: 100%;
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(127, 0, 255, 0.16);
-      border: 1px solid rgba(255, 0, 255, 0.45);
-      color: #f5d0fe;
+    .btn-danger {
+      background: rgba(255, 61, 87, 0.18);
+      border-color: var(--danger);
+      color: #ff8a9b;
     }
-    .btn-share:hover,
-    .btn-share:focus-visible {
-      background: rgba(127, 0, 255, 0.3);
-      border-color: var(--magenta);
-      outline: none;
+    .btn-sm {
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      border-radius: 12px;
     }
-    .btn-danger { background: rgba(255, 61, 87, 0.2); border-color: var(--danger); color: #ff8a9b; }
-    .btn:active { transform: scale(0.98); }
-    .btn:focus-visible,
     .btn.role-active {
-      outline: none;
       background: linear-gradient(135deg, var(--violet), var(--magenta));
       border-color: #fff;
-      box-shadow: 0 0 0 2px rgba(255, 0, 255, 0.45), 0 0 18px rgba(255, 0, 255, 0.35);
-    }
-    .btn.role-inactive {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: var(--muted);
-      box-shadow: none;
+      box-shadow: 0 0 0 2px rgba(255, 0, 255, 0.45);
     }
 
-    /* Spotify-style Now Playing Music Deck */
-    .spotify-card {
-      background: linear-gradient(145deg, #1b112c 0%, #101815 100%);
-      border: 1px solid rgba(29, 185, 84, 0.28);
+    /* Dominant Glove-Friendly PTT Deck */
+    .ptt-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .ptt-ring {
+      position: relative;
+      width: 228px;
+      height: 228px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas#viz {
+      position: absolute;
+      inset: 0;
+      width: 228px;
+      height: 228px;
+      pointer-events: none;
+    }
+    #pttBtn {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 3px solid var(--magenta);
+      background: radial-gradient(circle at 30% 30%, #2d1652, #110920);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 0, 255, 0.25);
+      user-select: none;
+      touch-action: none;
+    }
+    #pttBtn.talking {
+      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      box-shadow: 0 0 42px rgba(255, 0, 255, 0.65);
+      transform: scale(0.96);
+    }
+    .deck-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    .deck-controls .btn {
+      padding: 14px 12px;
+      font-size: 0.92rem;
+    }
+    .metrics {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .metrics strong { color: var(--text); }
+
+    /* Compact Riders Bar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-    .sp-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .sp-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--spotify);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--spotify);
-      box-shadow: 0 0 8px var(--spotify);
-    }
-    .sp-dot.paused { background: var(--muted); box-shadow: none; }
-    .sp-add-btn {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 5px 11px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .sp-add-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .sp-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .sp-art {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #7F00FF 0%, #FF00FF 55%, #1DB954 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    }
-    .sp-meta {
-      flex: 1;
-      min-width: 0;
-    }
-    .sp-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sp-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-    .sp-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .sp-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .sp-icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
-    .sp-icon-btn:active { transform: scale(0.93); }
-    .sp-play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: #ffffff;
-      color: #090611;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .sp-play-btn:active { transform: scale(0.94); }
-    .sp-play-btn:disabled,
-    .sp-icon-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .sp-progress-wrap {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .sp-progress-bar {
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .sp-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--spotify);
-      border-radius: 999px;
-      transition: width 0.2s linear;
-    }
-    .sp-bottom {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .sp-vol {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-    }
-    .sp-vol input[type="range"] {
-      flex: 1;
-      accent-color: var(--spotify);
-    }
-    .sp-duck {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .sp-duck input { accent-color: var(--spotify); }
-
     .roster-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
     .roster-count {
       font-size: 0.72rem;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(127, 0, 255, 0.25);
       color: #e9d5ff;
@@ -443,21 +290,10 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .roster-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-    }
-    .roster-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 6px var(--ok);
-    }
+    .roster-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+    .roster-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
     .roster-tag {
       font-size: 0.68rem;
       font-family: monospace;
@@ -467,168 +303,306 @@
       border-radius: 6px;
       margin-left: 4px;
     }
-    .roster-you {
-      font-size: 0.68rem;
-      color: var(--magenta);
-      margin-left: 4px;
-      font-weight: 600;
+    .roster-you { font-size: 0.68rem; color: var(--magenta); margin-left: 4px; font-weight: 600; }
+    .roster-role { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+
+    /* Spotify-style Now Playing Strip */
+    .spotify-card {
+      background: linear-gradient(145deg, #1b112c 0%, #101815 100%);
+      border: 1px solid rgba(29, 185, 84, 0.28);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
-    .roster-role {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .ptt-wrap {
+    .sp-top {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 14px;
-      padding: 12px 0;
+      justify-content: space-between;
+      margin-bottom: 9px;
     }
-    .ptt-ring {
-      position: relative;
-      width: 210px;
-      height: 210px;
+    .sp-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--spotify);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--spotify); }
+    .sp-dot.paused { background: var(--muted); }
+    .sp-add-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sp-main { display: flex; align-items: center; gap: 11px; }
+    .sp-art {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7F00FF 0%, #FF00FF 55%, #1DB954 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-    canvas#viz {
-      position: absolute;
-      inset: 0;
-      width: 210px;
-      height: 210px;
-      pointer-events: none;
-    }
-    #pttBtn {
-      width: 156px;
-      height: 156px;
-      border-radius: 50%;
-      border: 3px solid var(--magenta);
-      background: radial-gradient(circle at 30% 30%, #2b164d, #110920);
+    .sp-meta { flex: 1; min-width: 0; }
+    .sp-title {
+      font-size: 0.9rem;
+      font-weight: 600;
       color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 0 28px rgba(255, 0, 255, 0.25);
-      user-select: none;
-      touch-action: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    #pttBtn.talking {
-      background: linear-gradient(135deg, var(--magenta), var(--violet));
-      box-shadow: 0 0 42px rgba(255, 0, 255, 0.65);
-      transform: scale(0.97);
+    .sp-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sp-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: #090611;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sp-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sp-play-btn:disabled, .sp-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .sp-progress-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .sp-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .sp-progress-fill { height: 100%; width: 0%; background: var(--spotify); border-radius: 999px; }
+    .sp-bottom {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .sp-vol { display: flex; align-items: center; gap: 6px; flex: 1; }
+    .sp-vol input[type="range"] { flex: 1; accent-color: var(--spotify); }
+    .sp-duck { display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
+    .sp-duck input { accent-color: var(--spotify); }
+
+    /* Bottom Drawer / Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 6, 17, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .sheet-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(255, 0, 255, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-head h2 { margin: 0; font-size: 1.08rem; }
+    .icon-close {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      color: #fff;
+    }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+    .field-gap { margin-top: 10px; }
+    .pin-wrap { position: relative; display: flex; align-items: center; }
+    .pin-wrap input { padding-right: 44px; }
+    .pin-toggle {
+      position: absolute;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    input[type="text"], input[type="password"], input[type="tel"], textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 12px;
+      border-radius: 12px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--magenta); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn-share {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(127, 0, 255, 0.16);
+      border: 1px solid rgba(255, 0, 255, 0.45);
+      color: #f5d0fe;
     }
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.85rem;
-      padding: 6px 0;
+      font-size: 0.84rem;
+      padding: 8px 0;
     }
-    .metrics {
-      display: flex;
-      justify-content: space-around;
-      font-size: 0.78rem;
+    .note {
+      margin-top: 10px;
+      font-size: 0.72rem;
       color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 8px;
+      line-height: 1.4;
     }
-    .metrics strong { color: var(--text); }
-    .hidden { display: none !important; }
     .banner {
       background: rgba(255, 179, 0, 0.14);
       border: 1px solid var(--warn);
       color: #ffe082;
       padding: 10px 12px;
       border-radius: 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .auth-note {
-      margin-top: 8px;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 6, 17, 0.85);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 380px;
-      background: var(--surface);
-      border: 1px solid rgba(255, 0, 255, 0.4);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
-    .modal-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
-    .modal-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+    .hidden { display: none !important; }
     footer {
       text-align: center;
-      padding: 14px 16px;
-      font-size: 0.8rem;
+      padding: 10px 16px 14px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-    footer a {
-      color: var(--magenta);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    footer a { color: var(--magenta); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <!-- Name Prompt Modal -->
+  <!-- Rider Name Modal -->
   <div id="nameModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h2>Rider Name</h2>
-      <p>Enter your name so everyone in the room can see who joined.</p>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2>Rider Name</h2>
+      </div>
+      <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">Enter your name so everyone in the room can see who joined.</p>
       <input id="riderNameInput" type="text" maxlength="24" placeholder="e.g. Rathindra" />
       <button id="saveNameBtn" class="btn btn-primary" style="width:100%;margin-top:12px;">Save &amp; Continue</button>
     </div>
   </div>
 
-  <div class="app">
-    <header>
-      <div class="brand"><span class="brand-dot"></span>MotoCom</div>
-      <div class="header-right">
-        <button id="riderChip" class="rider-chip" title="Tap to change name">Rider</button>
-        <div class="status-pill"><span id="statusDot" class="status-dot"></span><span id="statusText">Idle</span></div>
+  <!-- Ride Setup & Settings Sheet -->
+  <div id="setupSheet" class="modal-backdrop hidden">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2>Ride Setup</h2>
+        <button id="closeSetupBtn" class="icon-close" type="button" aria-label="Close">×</button>
       </div>
-    </header>
 
-    <div id="offlineBanner" class="banner hidden">
-      <span>Network lost. Switch to Hotspot LAN mode?</span>
-      <button class="btn" id="switchLanBtn" style="padding:6px 10px;font-size:0.75rem;">Switch</button>
-    </div>
-
-    <div class="card">
       <div class="tabs">
         <button class="tab active" data-mode="online">Online (WebRTC)</button>
-        <button class="tab" data-mode="lan">Hotspot LAN</button>
+        <button class="tab" data-mode="lan">Offline LAN</button>
       </div>
 
-      <div id="onlinePanel" style="margin-top:12px;">
-        <label for="roomCode">Room Code (use a unique code)</label>
+      <div id="onlinePanel">
+        <label for="roomCode">Room Code</label>
         <input id="roomCode" type="text" placeholder="e.g. RB-RIDE-100" value="RB-RIDE-100" />
-        <label for="roomPin" class="field-gap">Room PIN / Passphrase (optional lock)</label>
+        <label for="roomPin" class="field-gap">Room PIN (optional lock)</label>
         <div class="pin-wrap">
-          <input id="roomPin" type="password" inputmode="numeric" maxlength="24" placeholder="e.g. 4829 (leave blank for open)" />
+          <input id="roomPin" type="password" inputmode="numeric" maxlength="24" placeholder="Leave blank for open room" />
           <button id="togglePinBtn" class="pin-toggle" type="button" aria-label="Show PIN" title="Show PIN">
             <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -642,90 +616,133 @@
           </button>
         </div>
         <div class="row">
-          <button id="hostBtn" class="btn">Host Room</button>
-          <button id="joinBtn" class="btn">Join Room</button>
+          <button id="hostBtn" class="btn btn-primary" type="button">Host Room</button>
+          <button id="joinBtn" class="btn" type="button">Join Room</button>
         </div>
         <button id="shareRoomBtn" class="btn btn-share" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
           <span id="shareBtnLabel">Share Room Link</span>
         </button>
-        <div class="auth-note">Audio &amp; roster are encrypted peer-to-peer via WebRTC DTLS-SRTP. Sharing sends only the room link — share the PIN separately.</div>
       </div>
 
-      <div id="lanPanel" class="hidden" style="margin-top:12px;">
-        <label>Offline Hotspot / Local LAN SDP Exchange</label>
+      <div id="lanPanel" class="hidden">
+        <label>Hotspot / Local LAN SDP Exchange</label>
         <div class="row" style="margin-top:0;margin-bottom:8px;">
-          <button id="lanCreateOffer" class="btn btn-primary">1. Create Offer</button>
-          <button id="lanCreateAnswer" class="btn">2. Accept Offer</button>
+          <button id="lanCreateOffer" class="btn btn-primary" type="button">1. Create Offer</button>
+          <button id="lanCreateAnswer" class="btn" type="button">2. Accept Offer</button>
         </div>
-        <textarea id="lanSdpOut" rows="3" placeholder="Generated SDP appears here — share via QR/nearby/copy" readonly></textarea>
+        <textarea id="lanSdpOut" rows="3" placeholder="Generated SDP appears here" readonly></textarea>
         <textarea id="lanSdpIn" rows="3" style="margin-top:8px;" placeholder="Paste rider's SDP here"></textarea>
-        <button id="lanSetRemote" class="btn" style="width:100%;margin-top:8px;">3. Connect Remote SDP</button>
+        <button id="lanSetRemote" class="btn" style="width:100%;margin-top:8px;" type="button">3. Connect Remote SDP</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:10px;">
+        <div class="toggle-row">
+          <span>Keep Screen Awake (while visible)</span>
+          <input id="wakeToggle" type="checkbox" checked />
+        </div>
+        <div class="toggle-row">
+          <span>Battery Saver (no visualizer)</span>
+          <input id="batteryToggle" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span>Mic Gain (<span id="gainLabel">1.2x</span>)</span>
+          <input id="gainSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.2" />
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <input id="sosPhone" type="tel" placeholder="Emergency / Rider phone" />
+          <a id="sosCallBtn" class="btn btn-danger btn-sm" href="tel:" style="text-decoration:none;display:flex;align-items:center;">Call</a>
+        </div>
+        <div class="note">Tip: Wake Lock only keeps the screen on while MotoCom is open in the foreground. Mobile browsers may still pause mic capture after locking the screen.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Riding Screen -->
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brand-dot"></span>MotoCom</div>
+      <div class="header-actions">
+        <button id="riderChip" class="chip" type="button" title="Tap to rename">Rider</button>
+        <button id="openSetupBtn" class="chip setup-btn" type="button">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Setup</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="offlineBanner" class="banner hidden">
+      <span>Network lost. Switch to Offline LAN?</span>
+      <button class="btn btn-sm" id="switchLanBtn" type="button">Switch</button>
+    </div>
+
+    <!-- Compact Quick Room Status Bar -->
+    <div class="quick-room">
+      <div class="qr-info">
+        <div class="qr-label">Active Room</div>
+        <div id="quickRoomCode" class="qr-code">RB-RIDE-100</div>
+        <div id="quickRoomMeta" class="qr-meta">Tap Ride Setup to host or join</div>
+      </div>
+      <div class="qr-actions">
+        <button id="quickSetupBtn" class="btn btn-primary btn-sm" type="button">Ride Setup</button>
+      </div>
+    </div>
+
+    <!-- Dominant Glove-Friendly PTT Deck -->
+    <div class="ptt-deck">
+      <div class="ptt-ring">
+        <canvas id="viz" width="228" height="228"></canvas>
+        <button id="pttBtn" type="button">HOLD TO<br/>TALK</button>
+      </div>
+      <div class="deck-controls">
+        <button id="openMicBtn" class="btn" type="button">Open-Mic: OFF</button>
+        <button id="hangupBtn" class="btn btn-danger" type="button">End Ride</button>
+      </div>
+      <div class="metrics">
+        <div>RTT: <strong id="rttVal">--</strong> ms</div>
+        <div>Mode: <strong id="modeVal">Online</strong></div>
+        <div>Filter: <strong>180Hz HP</strong></div>
       </div>
     </div>
 
     <!-- Spotify-style Now Playing Music Deck -->
-    <div class="spotify-card" id="spotifyCard">
+    <div class="spotify-card">
       <div class="sp-top">
-        <span class="sp-badge"><span id="spDot" class="sp-dot paused"></span><span id="spBadgeText">Now Playing</span></span>
-        <label class="sp-add-btn" for="musicFileInput" style="margin:0;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          Add Tracks
-        </label>
+        <span class="sp-badge"><span id="spDot" class="sp-dot paused"></span><span id="spBadgeText">Paused</span></span>
+        <label class="sp-add-btn" for="musicFileInput" style="margin:0;">+ Add Tracks</label>
         <input id="musicFileInput" type="file" accept="audio/*" multiple class="hidden" />
       </div>
-
       <div class="sp-main">
         <div class="sp-art">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
           </svg>
         </div>
         <div class="sp-meta">
           <div id="spTitle" class="sp-title">No track selected</div>
-          <div id="spSub" class="sp-sub">Pick MP3/audio files to stream to room</div>
+          <div id="spSub" class="sp-sub">Pick MP3/audio files to play in room</div>
         </div>
         <div class="sp-controls">
           <button id="spPlayPauseBtn" class="sp-play-btn" type="button" aria-label="Play or Pause" disabled>
-            <svg id="spPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6,4 20,12 6,20"></polygon>
-            </svg>
-            <svg id="spPauseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-            </svg>
+            <svg id="spPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+            <svg id="spPauseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
           </button>
-          <button id="spNextBtn" class="sp-icon-btn" type="button" aria-label="Next Track" title="Next Track" disabled>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,5 15,12 5,19"></polygon>
-              <rect x="17" y="5" width="2.5" height="14" rx="1"></rect>
-            </svg>
+          <button id="spNextBtn" class="sp-icon-btn" type="button" aria-label="Next Track" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,5 15,12 5,19"></polygon><rect x="17" y="5" width="2.5" height="14" rx="1"></rect></svg>
           </button>
         </div>
       </div>
-
       <div class="sp-progress-wrap">
         <span id="spCurTime">0:00</span>
-        <div id="spProgressBar" class="sp-progress-bar">
-          <div id="spProgressFill" class="sp-progress-fill"></div>
-        </div>
+        <div id="spProgressBar" class="sp-progress-bar"><div id="spProgressFill" class="sp-progress-fill"></div></div>
         <span id="spDurTime">0:00</span>
       </div>
-
       <div class="sp-bottom">
         <div class="sp-vol">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <input id="musicVolSlider" type="range" min="0" max="1" step="0.05" value="0.6" />
         </div>
         <label class="sp-duck" style="margin:0;">
@@ -735,45 +752,15 @@
       </div>
     </div>
 
+    <!-- Riders in Room -->
     <div class="card">
       <div class="roster-header">
         <span>Riders in Room</span>
         <span id="rosterCount" class="roster-count">0</span>
       </div>
       <ul id="rosterList" class="roster-list">
-        <li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>
+        <li class="roster-item" style="color:var(--muted);justify-content:center;">No riders connected yet</li>
       </ul>
-    </div>
-
-    <div class="card ptt-wrap">
-      <div class="ptt-ring">
-        <canvas id="viz" width="210" height="210"></canvas>
-        <button id="pttBtn">HOLD TO<br/>TALK</button>
-      </div>
-      <div style="display:flex;gap:10px;width:100%;">
-        <button id="openMicBtn" class="btn" style="flex:1;">Open-Mic: OFF</button>
-        <button id="hangupBtn" class="btn btn-danger">End</button>
-      </div>
-      <div class="metrics" style="width:100%;">
-        <div>RTT: <strong id="rttVal">--</strong> ms</div>
-        <div>Mode: <strong id="modeVal">Online</strong></div>
-        <div>Filter: <strong id="filterVal">180Hz HP</strong></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="toggle-row">
-        <span>Keep Screen Awake (Wake Lock)</span>
-        <input id="wakeToggle" type="checkbox" checked />
-      </div>
-      <div class="toggle-row">
-        <span>Mic Gain (<span id="gainLabel">1.2x</span>)</span>
-        <input id="gainSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.2" />
-      </div>
-      <div style="margin-top:10px;display:flex;gap:8px;">
-        <input id="sosPhone" type="tel" placeholder="Emergency / Rider phone number" />
-        <a id="sosCallBtn" class="btn btn-danger" href="tel:" style="text-decoration:none;display:flex;align-items:center;">Call</a>
-      </div>
     </div>
 
     <audio id="remoteAudio" autoplay playsinline></audio>
@@ -781,8 +768,7 @@
   </div>
 
   <footer>
-    Built by
-    <a href="https://github.com/rathindrabera" target="_blank" rel="noopener noreferrer">Rathindra Bera</a>
+    Built by <a href="https://github.com/rathindrabera" target="_blank" rel="noopener noreferrer">Rathindra Bera</a>
   </footer>
 
   <script>
@@ -791,6 +777,12 @@
     const riderNameInput = document.getElementById('riderNameInput');
     const saveNameBtn = document.getElementById('saveNameBtn');
     const riderChip = document.getElementById('riderChip');
+    const setupSheet = document.getElementById('setupSheet');
+    const openSetupBtn = document.getElementById('openSetupBtn');
+    const quickSetupBtn = document.getElementById('quickSetupBtn');
+    const closeSetupBtn = document.getElementById('closeSetupBtn');
+    const quickRoomCode = document.getElementById('quickRoomCode');
+    const quickRoomMeta = document.getElementById('quickRoomMeta');
     const roomCodeInput = document.getElementById('roomCode');
     const roomPinInput = document.getElementById('roomPin');
     const togglePinBtn = document.getElementById('togglePinBtn');
@@ -803,7 +795,6 @@
     const rosterList = document.getElementById('rosterList');
     const rosterCount = document.getElementById('rosterCount');
 
-    // Spotify Music Deck elements
     const musicFileInput = document.getElementById('musicFileInput');
     const musicPlayer = document.getElementById('musicPlayer');
     const spDot = document.getElementById('spDot');
@@ -831,227 +822,208 @@
     const modeVal = document.getElementById('modeVal');
     const gainSlider = document.getElementById('gainSlider');
     const gainLabel = document.getElementById('gainLabel');
+    const batteryToggle = document.getElementById('batteryToggle');
+    const wakeToggle = document.getElementById('wakeToggle');
     const sosPhone = document.getElementById('sosPhone');
     const sosCallBtn = document.getElementById('sosCallBtn');
     const canvas = document.getElementById('viz');
     const ctx = canvas.getContext('2d');
 
     let peer = null, activeCall = null, lanPc = null, lanDc = null;
-    let audioCtx = null, processedStream = null, destNode = null;
-    let gainNode = null, analyser = null;
-    let musicSourceNode = null, musicGainNode = null;
-    let isTalking = false, openMic = false, wakeLock = null, statsTimer = null;
-    let dataConns = [];
-    let roster = [];
-    let myPeerId = null;
-    let isHostRole = false;
-    let hostPin = '';
-
-    // Playlist state
-    let playlist = []; // [{ name, url }]
-    let currentTrackIndex = -1;
+    let audioCtx = null, micRawStream = null, processedStream = null, destNode = null;
+    let gainNode = null, analyser = null, musicSourceNode = null, musicGainNode = null;
+    let isTalking = false, openMic = false, wakeLock = null, statsTimer = null, vizRaf = null;
+    let dataConns = [], roster = [], myPeerId = null, isHostRole = false, hostPin = '';
+    let playlist = [], currentTrackIndex = -1;
 
     const ICE_SERVERS = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
-    // Auto-fill Room Code from shared URL (?room=...) — PIN is intentionally NOT in the link
+    // URL pre-fill (PIN never in URL)
     const urlRoom = new URLSearchParams(window.location.search).get('room');
-    if (urlRoom) {
-      roomCodeInput.value = urlRoom.trim();
+    if (urlRoom) roomCodeInput.value = urlRoom.trim();
+    quickRoomCode.textContent = roomCodeInput.value.trim() || 'RB-RIDE-100';
+
+    function openSetup() { setupSheet.classList.remove('hidden'); }
+    function closeSetup() { setupSheet.classList.add('hidden'); }
+    openSetupBtn.addEventListener('click', openSetup);
+    quickSetupBtn.addEventListener('click', openSetup);
+    closeSetupBtn.addEventListener('click', closeSetup);
+    setupSheet.addEventListener('click', (e) => { if (e.target === setupSheet) closeSetup(); });
+
+    roomCodeInput.addEventListener('input', () => {
+      quickRoomCode.textContent = roomCodeInput.value.trim() || 'Not set';
+    });
+
+    // Wake Lock + Visibility Recovery
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator) || !wakeToggle.checked || document.hidden) return;
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } catch (_) {}
     }
 
-    // Share Room Link (without PIN)
+    wakeToggle.addEventListener('change', async (e) => {
+      if (e.target.checked) requestWakeLock();
+      else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
+    });
+
+    // Battery-aware visualizer loop
+    function stopViz() {
+      if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = null; }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawViz() {
+      if (document.hidden || batteryToggle.checked || (!openMic && !isTalking && !analyser)) {
+        stopViz();
+        return;
+      }
+      vizRaf = requestAnimationFrame(drawViz);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = 114, cy = 114, baseR = 92;
+      let level = 0;
+      if (analyser && (openMic || isTalking)) {
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        level = data.reduce((a, b) => a + b, 0) / (data.length * 255);
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR + level * 18, 0, Math.PI * 2);
+      ctx.strokeStyle = (openMic || isTalking) ? '#FF00FF' : 'rgba(127, 0, 255, 0.4)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    batteryToggle.addEventListener('change', () => {
+      if (batteryToggle.checked) stopViz();
+      else if (processedStream && !document.hidden) drawViz();
+    });
+
+    document.addEventListener('visibilitychange', async () => {
+      if (document.hidden) {
+        stopViz();
+        if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+      } else {
+        requestWakeLock();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          try { await audioCtx.resume(); } catch (_) {}
+        }
+        // Recover mic track if OS ended it while locked
+        if (micRawStream && micRawStream.getAudioTracks().some(t => t.readyState === 'ended')) {
+          processedStream = null;
+          try { await ensureAudio(); } catch (_) {}
+        }
+        if (activeCall && activeCall.peerConnection) watchStats(activeCall.peerConnection);
+        else if (lanPc) watchStats(lanPc);
+        if (!batteryToggle.checked && processedStream) drawViz();
+      }
+    });
+
+    // Share Room Link (no PIN)
     shareRoomBtn.addEventListener('click', async () => {
       const code = roomCodeInput.value.trim();
-      if (!code) {
-        roomCodeInput.focus();
-        return alert('Enter a room code first.');
-      }
+      if (!code) { roomCodeInput.focus(); return alert('Enter a room code first.'); }
       const shareUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(code)}`;
-      const shareData = {
-        title: 'MotoCom Bike Intercom',
-        text: `Join my MotoCom ride room (${code}). Ask me for the PIN if locked.`,
-        url: shareUrl
-      };
-
       try {
         if (navigator.share) {
-          await navigator.share(shareData);
+          await navigator.share({ title: 'MotoCom Bike Intercom', text: `Join MotoCom room (${code}). Ask for PIN if locked.`, url: shareUrl });
           return;
         }
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-
+      } catch (err) { if (err && err.name === 'AbortError') return; }
       try {
         await navigator.clipboard.writeText(shareUrl);
         shareBtnLabel.textContent = 'Room Link Copied!';
         setTimeout(() => { shareBtnLabel.textContent = 'Share Room Link'; }, 2000);
-      } catch (_) {
-        prompt('Copy this room link (PIN not included):', shareUrl);
-      }
+      } catch (_) { prompt('Copy room link (PIN not included):', shareUrl); }
     });
 
-    // Show / Hide PIN toggle
     togglePinBtn.addEventListener('click', () => {
       const showing = roomPinInput.type === 'text';
       roomPinInput.type = showing ? 'password' : 'text';
       eyeIcon.classList.toggle('hidden', !showing);
       eyeOffIcon.classList.toggle('hidden', showing);
-      const label = showing ? 'Show PIN' : 'Hide PIN';
-      togglePinBtn.setAttribute('aria-label', label);
-      togglePinBtn.setAttribute('title', label);
+      togglePinBtn.setAttribute('aria-label', showing ? 'Show PIN' : 'Hide PIN');
     });
 
-    function getRiderName() {
-      return (localStorage.getItem(STORAGE_NAME_KEY) || '').trim();
-    }
-
-    function updateRiderChip() {
-      riderChip.textContent = getRiderName() || 'Set Name';
-    }
-
+    function getRiderName() { return (localStorage.getItem(STORAGE_NAME_KEY) || '').trim(); }
+    function updateRiderChip() { riderChip.textContent = getRiderName() || 'Set Name'; }
     function showNameModal() {
       riderNameInput.value = getRiderName();
       nameModal.classList.remove('hidden');
       setTimeout(() => riderNameInput.focus(), 50);
     }
-
     function requireRiderName() {
-      const name = getRiderName();
-      if (!name) {
-        showNameModal();
-        return null;
-      }
-      return name;
+      const n = getRiderName();
+      if (!n) { showNameModal(); return null; }
+      return n;
     }
 
     function broadcastNameChange(newName) {
       if (isHostRole && myPeerId) {
         const entry = roster.find(r => r.id === myPeerId);
-        if (entry) {
-          entry.name = newName;
-          broadcastRoster();
-        }
-      } else if (dataConns.length) {
+        if (entry) { entry.name = newName; broadcastRoster(); }
+      } else {
         dataConns.forEach(c => {
-          if (c.open) {
-            try { c.send({ type: 'rename', name: newName, pin: roomPinInput.value.trim() }); } catch (_) {}
-          }
+          if (c.open) { try { c.send({ type: 'rename', name: newName, pin: roomPinInput.value.trim() }); } catch (_) {} }
         });
       }
       if (lanDc && lanDc.readyState === 'open' && myPeerId) {
         const entry = roster.find(r => r.id === myPeerId);
-        if (entry) {
-          entry.name = newName;
-          renderRoster();
-        }
-        try {
-          lanDc.send(JSON.stringify({ type: 'lan-rename', id: myPeerId, name: newName }));
-        } catch (_) {}
+        if (entry) { entry.name = newName; renderRoster(); }
+        try { lanDc.send(JSON.stringify({ type: 'lan-rename', id: myPeerId, name: newName })); } catch (_) {}
       }
     }
 
     saveNameBtn.addEventListener('click', () => {
       const val = riderNameInput.value.trim();
-      if (!val) {
-        riderNameInput.focus();
-        return;
-      }
+      if (!val) { riderNameInput.focus(); return; }
       localStorage.setItem(STORAGE_NAME_KEY, val);
       updateRiderChip();
       nameModal.classList.add('hidden');
       broadcastNameChange(val);
     });
-
-    riderNameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') saveNameBtn.click();
-    });
-
+    riderNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveNameBtn.click(); });
     riderChip.addEventListener('click', showNameModal);
-
     updateRiderChip();
     if (!getRiderName()) showNameModal();
 
-    function setActiveRoleButton(role) {
-      if (role === 'host') {
-        hostBtn.classList.add('role-active');
-        hostBtn.classList.remove('role-inactive');
-        joinBtn.classList.remove('role-active');
-        joinBtn.classList.add('role-inactive');
-      } else if (role === 'join') {
-        joinBtn.classList.add('role-active');
-        joinBtn.classList.remove('role-inactive');
-        hostBtn.classList.remove('role-active');
-        hostBtn.classList.add('role-inactive');
-      } else {
-        hostBtn.classList.remove('role-active', 'role-inactive');
-        joinBtn.classList.remove('role-active', 'role-inactive');
-      }
-    }
-
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
-
     function shortTag(id) {
-      const clean = String(id || '').replace(/[^a-zA-Z0-9]/g, '');
-      return '#' + (clean.slice(-4) || 'peer');
+      return '#' + (String(id || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4) || 'peer');
     }
-
     function renderRoster() {
       rosterCount.textContent = roster.length;
       if (!roster.length) {
-        rosterList.innerHTML = '<li class="roster-item" style="color:var(--muted);justify-content:center;">Join or host a room to see riders</li>';
+        rosterList.innerHTML = '<li class="roster-item" style="color:var(--muted);justify-content:center;">No riders connected yet</li>';
         return;
       }
-      const nameCounts = {};
-      roster.forEach(r => {
-        const key = String(r.name || '').trim().toLowerCase();
-        nameCounts[key] = (nameCounts[key] || 0) + 1;
-      });
-
+      const counts = {};
+      roster.forEach(r => { const k = String(r.name || '').trim().toLowerCase(); counts[k] = (counts[k] || 0) + 1; });
       rosterList.innerHTML = roster.map(r => {
         const isMe = myPeerId && r.id === myPeerId;
-        const key = String(r.name || '').trim().toLowerCase();
-        const dupTag = nameCounts[key] > 1 ? `<span class="roster-tag">${escapeHtml(shortTag(r.id))}</span>` : '';
-        return `
-          <li class="roster-item">
-            <span class="roster-name">
-              <span class="roster-dot"></span>
-              ${escapeHtml(r.name)}${dupTag}${isMe ? '<span class="roster-you">(You)</span>' : ''}
-            </span>
-            <span class="roster-role">${escapeHtml(r.role)}</span>
-          </li>
-        `;
+        const k = String(r.name || '').trim().toLowerCase();
+        const tag = counts[k] > 1 ? `<span class="roster-tag">${escapeHtml(shortTag(r.id))}</span>` : '';
+        return `<li class="roster-item"><span class="roster-name"><span class="roster-dot"></span>${escapeHtml(r.name)}${tag}${isMe ? '<span class="roster-you">(You)</span>' : ''}</span><span class="roster-role">${escapeHtml(r.role)}</span></li>`;
       }).join('');
     }
-
     function broadcastRoster() {
-      const payload = { type: 'roster', roster };
-      dataConns.forEach(c => {
-        if (c.open) {
-          try { c.send(payload); } catch (_) {}
-        }
-      });
+      dataConns.forEach(c => { if (c.open) { try { c.send({ type: 'roster', roster }); } catch (_) {} } });
       renderRoster();
     }
 
     function setStatus(state, text) {
       statusDot.className = 'status-dot ' + state;
       statusText.textContent = text;
+      quickRoomMeta.textContent = text || 'Tap Ride Setup to host or join';
     }
 
-    async function requestWakeLock() {
-      if (!('wakeLock' in navigator) || !document.getElementById('wakeToggle').checked) return;
-      try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
+    function setActiveRoleButton(role) {
+      hostBtn.classList.toggle('role-active', role === 'host');
+      joinBtn.classList.toggle('role-active', role === 'join');
     }
-
-    document.getElementById('wakeToggle').addEventListener('change', async (e) => {
-      if (e.target.checked) requestWakeLock();
-      else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
-    });
 
     function connectMusicToGraph() {
       if (!audioCtx || !destNode || musicSourceNode) return;
@@ -1059,7 +1031,6 @@
         musicSourceNode = audioCtx.createMediaElementSource(musicPlayer);
         musicGainNode = audioCtx.createGain();
         musicGainNode.gain.value = parseFloat(musicVolSlider.value);
-        // Music bypasses the 180Hz high-pass wind filter to preserve bass
         musicSourceNode.connect(musicGainNode);
         musicGainNode.connect(destNode);
         musicGainNode.connect(audioCtx.destination);
@@ -1069,18 +1040,17 @@
     function applyMusicDucking() {
       if (!musicGainNode || !audioCtx) return;
       const baseVol = parseFloat(musicVolSlider.value);
-      const ducked = duckToggle.checked && (openMic || isTalking);
-      const target = ducked ? baseVol * 0.2 : baseVol;
+      const target = (duckToggle.checked && (openMic || isTalking)) ? baseVol * 0.2 : baseVol;
       musicGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.08);
     }
 
     async function ensureAudio() {
       if (processedStream) return processedStream;
-      const raw = await navigator.mediaDevices.getUserMedia({
+      micRawStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
       });
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const src = audioCtx.createMediaStreamSource(raw);
+      const src = audioCtx.createMediaStreamSource(micRawStream);
       const hp = audioCtx.createBiquadFilter();
       hp.type = 'highpass';
       hp.frequency.value = 180;
@@ -1090,15 +1060,11 @@
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 64;
       destNode = audioCtx.createMediaStreamDestination();
-      src.connect(hp);
-      hp.connect(gainNode);
-      gainNode.connect(comp);
-      comp.connect(analyser);
-      analyser.connect(destNode);
+      src.connect(hp); hp.connect(gainNode); gainNode.connect(comp); comp.connect(analyser); analyser.connect(destNode);
       connectMusicToGraph();
       processedStream = destNode.stream;
       setMicEnabled(openMic || isTalking);
-      drawViz();
+      if (!batteryToggle.checked && !document.hidden) drawViz();
       requestWakeLock();
       return processedStream;
     }
@@ -1109,16 +1075,25 @@
       pttBtn.classList.toggle('talking', on);
       pttBtn.innerHTML = openMic ? 'OPEN<br/>MIC' : (on ? 'TALKING' : 'HOLD TO<br/>TALK');
       applyMusicDucking();
+      if (!batteryToggle.checked && !document.hidden && !vizRaf) drawViz();
     }
 
-    // Spotify Music Deck Logic
+    // Media Session API for lock-screen music controls
+    function updateMediaSession(title, playing) {
+      if (!('mediaSession' in navigator)) return;
+      navigator.mediaSession.metadata = new MediaMetadata({ title: title || 'MotoCom Audio', artist: 'MotoCom Ride Room' });
+      navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      try {
+        navigator.mediaSession.setActionHandler('play', () => playCurrentTrack());
+        navigator.mediaSession.setActionHandler('pause', () => pauseCurrentTrack());
+        navigator.mediaSession.setActionHandler('nexttrack', () => { if (playlist.length) loadTrack(currentTrackIndex + 1, true); });
+      } catch (_) {}
+    }
+
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
+      return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
     }
-
     function updateSpotifyUI(title, sub, playing) {
       if (title !== undefined) spTitle.textContent = title;
       if (sub !== undefined) spSub.textContent = sub;
@@ -1126,144 +1101,82 @@
       spPlayIcon.classList.toggle('hidden', playing);
       spPauseIcon.classList.toggle('hidden', !playing);
       spBadgeText.textContent = playing ? 'Now Playing' : 'Paused';
+      updateMediaSession(spTitle.textContent, playing);
     }
-
     function broadcastMusicStatus(playing) {
       if (currentTrackIndex < 0 || !playlist[currentTrackIndex]) return;
-      const trackName = playlist[currentTrackIndex].name;
-      const sender = getRiderName() || 'Rider';
-      const msg = { type: 'music-status', title: trackName, by: sender, playing };
-      dataConns.forEach(c => {
-        if (c.open) {
-          try { c.send(msg); } catch (_) {}
-        }
-      });
-      if (lanDc && lanDc.readyState === 'open') {
-        try { lanDc.send(JSON.stringify(msg)); } catch (_) {}
-      }
+      const msg = { type: 'music-status', title: playlist[currentTrackIndex].name, by: getRiderName() || 'Rider', playing };
+      dataConns.forEach(c => { if (c.open) { try { c.send(msg); } catch (_) {} } });
+      if (lanDc && lanDc.readyState === 'open') { try { lanDc.send(JSON.stringify(msg)); } catch (_) {} }
     }
-
     function loadTrack(index, autoplay) {
       if (!playlist.length) return;
       currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
       const track = playlist[currentTrackIndex];
       musicPlayer.src = track.url;
       spPlayPauseBtn.disabled = false;
-      spNextBtn.disabled = playlist.length < 1;
-      updateSpotifyUI(track.name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Streaming locally`, false);
-      if (autoplay) {
-        playCurrentTrack();
-      }
+      spNextBtn.disabled = false;
+      updateSpotifyUI(track.name, `Track ${currentTrackIndex + 1} of ${playlist.length}`, false);
+      if (autoplay) playCurrentTrack();
     }
-
     async function playCurrentTrack() {
       if (currentTrackIndex < 0) return;
       try {
-        if (audioCtx && audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
         await musicPlayer.play();
         updateSpotifyUI(playlist[currentTrackIndex].name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Live in room`, true);
         broadcastMusicStatus(true);
       } catch (_) {}
     }
+    function pauseCurrentTrack() {
+      musicPlayer.pause();
+      if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+        updateSpotifyUI(playlist[currentTrackIndex].name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Paused`, false);
+        broadcastMusicStatus(false);
+      }
+    }
 
     musicFileInput.addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      const newItems = files.map(f => ({
-        name: f.name.replace(/\.[^/.]+$/, ''),
-        url: URL.createObjectURL(f)
-      }));
       const wasEmpty = playlist.length === 0;
-      playlist = playlist.concat(newItems);
-      if (wasEmpty) {
-        loadTrack(0, false);
-      } else {
-        spSub.textContent = `Track ${currentTrackIndex + 1} of ${playlist.length} • Queued`;
-      }
+      playlist = playlist.concat(files.map(f => ({ name: f.name.replace(/\.[^/.]+$/, ''), url: URL.createObjectURL(f) })));
+      if (wasEmpty) loadTrack(0, false);
+      else spSub.textContent = `Track ${currentTrackIndex + 1} of ${playlist.length} • Queued`;
       e.target.value = '';
     });
-
-    spPlayPauseBtn.addEventListener('click', () => {
-      if (currentTrackIndex < 0) return;
-      if (musicPlayer.paused) {
-        playCurrentTrack();
-      } else {
-        musicPlayer.pause();
-        updateSpotifyUI(playlist[currentTrackIndex].name, `Track ${currentTrackIndex + 1} of ${playlist.length} • Paused`, false);
-        broadcastMusicStatus(false);
-      }
-    });
-
-    spNextBtn.addEventListener('click', () => {
-      if (!playlist.length) return;
-      loadTrack(currentTrackIndex + 1, !musicPlayer.paused || true);
-    });
-
-    musicPlayer.addEventListener('ended', () => {
-      if (playlist.length > 1) {
-        loadTrack(currentTrackIndex + 1, true);
-      } else {
-        updateSpotifyUI(playlist[currentTrackIndex].name, 'Track ended', false);
-        broadcastMusicStatus(false);
-      }
-    });
-
+    spPlayPauseBtn.addEventListener('click', () => { if (currentTrackIndex >= 0) musicPlayer.paused ? playCurrentTrack() : pauseCurrentTrack(); });
+    spNextBtn.addEventListener('click', () => { if (playlist.length) loadTrack(currentTrackIndex + 1, true); });
+    musicPlayer.addEventListener('ended', () => { if (playlist.length > 1) loadTrack(currentTrackIndex + 1, true); else pauseCurrentTrack(); });
     musicPlayer.addEventListener('timeupdate', () => {
       spCurTime.textContent = formatTime(musicPlayer.currentTime);
       spDurTime.textContent = formatTime(musicPlayer.duration);
-      const pct = musicPlayer.duration ? (musicPlayer.currentTime / musicPlayer.duration) * 100 : 0;
-      spProgressFill.style.width = `${pct}%`;
+      spProgressFill.style.width = `${musicPlayer.duration ? (musicPlayer.currentTime / musicPlayer.duration) * 100 : 0}%`;
     });
-
     spProgressBar.addEventListener('click', (e) => {
       if (!musicPlayer.duration) return;
-      const rect = spProgressBar.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      musicPlayer.currentTime = ratio * musicPlayer.duration;
+      const r = spProgressBar.getBoundingClientRect();
+      musicPlayer.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * musicPlayer.duration;
     });
-
     musicVolSlider.addEventListener('input', applyMusicDucking);
     duckToggle.addEventListener('change', applyMusicDucking);
+    gainSlider.addEventListener('input', () => { gainLabel.textContent = gainSlider.value + 'x'; if (gainNode) gainNode.gain.value = parseFloat(gainSlider.value); });
+    sosPhone.addEventListener('input', () => { sosCallBtn.href = 'tel:' + sosPhone.value.trim(); });
 
-    gainSlider.addEventListener('input', () => {
-      gainLabel.textContent = gainSlider.value + 'x';
-      if (gainNode) gainNode.gain.value = parseFloat(gainSlider.value);
-    });
-
-    sosPhone.addEventListener('input', () => {
-      sosCallBtn.href = 'tel:' + sosPhone.value.trim();
-    });
-
-    function drawViz() {
-      requestAnimationFrame(drawViz);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const cx = 105, cy = 105, baseR = 84;
-      let level = 0;
-      if (analyser) {
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        analyser.getByteFrequencyData(data);
-        level = data.reduce((a, b) => a + b, 0) / (data.length * 255);
-      }
-      ctx.beginPath();
-      ctx.arc(cx, cy, baseR + level * 18, 0, Math.PI * 2);
-      ctx.strokeStyle = (openMic || isTalking) ? '#FF00FF' : 'rgba(127, 0, 255, 0.45)';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-
+    // Battery-friendly stats polling (5s, paused when hidden)
     function watchStats(pc) {
-      clearInterval(statsTimer);
+      if (statsTimer) clearInterval(statsTimer);
       statsTimer = setInterval(async () => {
-        if (!pc) return;
-        const stats = await pc.getStats();
-        stats.forEach(r => {
-          if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.currentRoundTripTime != null) {
-            rttVal.textContent = Math.round(r.currentRoundTripTime * 1000);
-          }
-        });
-      }, 2000);
+        if (!pc || document.hidden) return;
+        try {
+          const stats = await pc.getStats();
+          stats.forEach(r => {
+            if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.currentRoundTripTime != null) {
+              rttVal.textContent = Math.round(r.currentRoundTripTime * 1000);
+            }
+          });
+        } catch (_) {}
+      }, 5000);
     }
 
     document.querySelectorAll('.tab').forEach(tab => {
@@ -1273,55 +1186,41 @@
         const isOnline = tab.dataset.mode === 'online';
         document.getElementById('onlinePanel').classList.toggle('hidden', !isOnline);
         document.getElementById('lanPanel').classList.toggle('hidden', isOnline);
-        modeVal.textContent = isOnline ? 'Online' : 'Hotspot LAN';
+        modeVal.textContent = isOnline ? 'Online' : 'Offline LAN';
       });
     });
 
     document.getElementById('switchLanBtn').addEventListener('click', () => {
       offlineBanner.classList.add('hidden');
+      openSetup();
       document.querySelector('.tab[data-mode="lan"]').click();
     });
-
     window.addEventListener('offline', () => offlineBanner.classList.remove('hidden'));
     window.addEventListener('online', () => offlineBanner.classList.add('hidden'));
 
     function sanitizeCode(c) { return c.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
-
     function handleIncomingMusicStatus(data) {
       if (!data || data.type !== 'music-status') return;
-      // Show remote rider's track in the Spotify deck if we aren't actively playing our own
-      if (musicPlayer.paused) {
-        updateSpotifyUI(data.title || 'Unknown track', `Playing from ${data.by || 'Rider'}`, !!data.playing);
-      }
+      if (musicPlayer.paused) updateSpotifyUI(data.title || 'Unknown track', `Playing from ${data.by || 'Rider'}`, !!data.playing);
     }
 
     hostBtn.addEventListener('click', async () => {
-      const myName = requireRiderName();
-      if (!myName) return;
-      const code = sanitizeCode(roomCodeInput.value);
-      if (!code) return alert('Enter a room code.');
-
+      const myName = requireRiderName(); if (!myName) return;
+      const code = sanitizeCode(roomCodeInput.value); if (!code) return alert('Enter a room code.');
       hostPin = roomPinInput.value.trim();
       isHostRole = true;
       setActiveRoleButton('host');
-      hostBtn.focus();
-
+      quickRoomCode.textContent = roomCodeInput.value.trim();
       const stream = await ensureAudio();
       if (peer) peer.destroy();
       dataConns = [];
       myPeerId = 'motocom-' + code;
       roster = [{ id: myPeerId, name: myName, role: 'Host' }];
       renderRoster();
-
       setStatus('connecting', hostPin ? 'Hosting (PIN)...' : 'Hosting...');
+      closeSetup();
       peer = new Peer(myPeerId, { config: ICE_SERVERS });
-
-      peer.on('open', id => {
-        myPeerId = id;
-        setStatus('connecting', hostPin ? 'Locked / Waiting' : 'Waiting...');
-        renderRoster();
-      });
-
+      peer.on('open', id => { myPeerId = id; setStatus('connecting', hostPin ? 'Locked / Waiting' : 'Waiting...'); renderRoster(); });
       peer.on('connection', conn => {
         dataConns.push(conn);
         conn.on('data', data => {
@@ -1338,132 +1237,72 @@
           } else if (data.type === 'rename') {
             if (hostPin && (data.pin || '') !== hostPin) return;
             const entry = roster.find(r => r.id === conn.peer);
-            if (entry) {
-              entry.name = (data.name || 'Rider').trim().slice(0, 24) || 'Rider';
-              broadcastRoster();
-            }
+            if (entry) { entry.name = (data.name || 'Rider').trim().slice(0, 24) || 'Rider'; broadcastRoster(); }
           } else if (data.type === 'request-roster') {
             if (hostPin && (data.pin || '') !== hostPin) return;
             try { conn.send({ type: 'roster', roster }); } catch (_) {}
           } else if (data.type === 'music-status') {
             handleIncomingMusicStatus(data);
-            dataConns.forEach(c => {
-              if (c !== conn && c.open) {
-                try { c.send(data); } catch (_) {}
-              }
-            });
+            dataConns.forEach(c => { if (c !== conn && c.open) { try { c.send(data); } catch (_) {} } });
           }
         });
-        conn.on('close', () => {
-          dataConns = dataConns.filter(c => c !== conn);
-          roster = roster.filter(r => r.id !== conn.peer);
-          broadcastRoster();
-        });
+        conn.on('close', () => { dataConns = dataConns.filter(c => c !== conn); roster = roster.filter(r => r.id !== conn.peer); broadcastRoster(); });
       });
-
       peer.on('call', call => {
-        const callerPin = (call.metadata && call.metadata.pin) ? String(call.metadata.pin) : '';
-        if (hostPin && callerPin !== hostPin) {
-          try { call.close(); } catch (_) {}
-          return;
-        }
+        if (hostPin && String((call.metadata && call.metadata.pin) || '') !== hostPin) { try { call.close(); } catch (_) {} return; }
         activeCall = call;
         call.answer(stream);
-        call.on('stream', s => {
-          remoteAudio.srcObject = s;
-          setStatus('online', hostPin ? 'Connected (Locked)' : 'Connected');
-          watchStats(call.peerConnection);
-        });
+        call.on('stream', s => { remoteAudio.srcObject = s; setStatus('online', hostPin ? 'Connected (PIN)' : 'Connected'); watchStats(call.peerConnection); });
       });
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
     });
 
     joinBtn.addEventListener('click', async () => {
-      const myName = requireRiderName();
-      if (!myName) return;
-      const code = sanitizeCode(roomCodeInput.value);
-      if (!code) return alert('Enter a room code.');
-
+      const myName = requireRiderName(); if (!myName) return;
+      const code = sanitizeCode(roomCodeInput.value); if (!code) return alert('Enter a room code.');
       const pin = roomPinInput.value.trim();
       isHostRole = false;
       setActiveRoleButton('join');
-      joinBtn.focus();
-
+      quickRoomCode.textContent = roomCodeInput.value.trim();
       const stream = await ensureAudio();
       if (peer) peer.destroy();
       dataConns = [];
       myPeerId = 'me';
       roster = [{ id: myPeerId, name: myName, role: 'Joining' }];
       renderRoster();
-
       setStatus('connecting', 'Joining...');
+      closeSetup();
       peer = new Peer({ config: ICE_SERVERS });
       peer.on('open', id => {
         myPeerId = id;
         roster = [{ id: myPeerId, name: myName, role: 'Rider' }];
         renderRoster();
-
         const hostId = 'motocom-' + code;
         const conn = peer.connect(hostId, { reliable: true });
         dataConns.push(conn);
-        conn.on('open', () => {
-          conn.send({ type: 'join', name: myName, pin });
-          conn.send({ type: 'request-roster', pin });
-        });
+        conn.on('open', () => { conn.send({ type: 'join', name: myName, pin }); conn.send({ type: 'request-roster', pin }); });
         conn.on('data', data => {
-          if (data && data.type === 'auth-error') {
-            setStatus('offline', 'Wrong PIN');
-            alert(data.message || 'Wrong room PIN.');
-            document.getElementById('hangupBtn').click();
-            return;
-          }
-          if (data && data.type === 'roster' && Array.isArray(data.roster)) {
-            roster = data.roster;
-            renderRoster();
-          } else if (data && data.type === 'music-status') {
-            handleIncomingMusicStatus(data);
-          }
+          if (data && data.type === 'auth-error') { setStatus('offline', 'Wrong PIN'); alert(data.message || 'Wrong room PIN.'); document.getElementById('hangupBtn').click(); return; }
+          if (data && data.type === 'roster' && Array.isArray(data.roster)) { roster = data.roster; renderRoster(); }
+          else if (data && data.type === 'music-status') handleIncomingMusicStatus(data);
         });
-        conn.on('close', () => {
-          if (statusText.textContent !== 'Wrong PIN') {
-            setStatus('offline', 'Host Left');
-          }
-        });
-
+        conn.on('close', () => { if (statusText.textContent !== 'Wrong PIN') setStatus('offline', 'Host Left'); });
         const call = peer.call(hostId, stream, { metadata: { pin } });
         activeCall = call;
-        call.on('stream', s => {
-          remoteAudio.srcObject = s;
-          setStatus('online', pin ? 'Connected (Locked)' : 'Connected');
-          watchStats(call.peerConnection);
-        });
+        call.on('stream', s => { remoteAudio.srcObject = s; setStatus('online', pin ? 'Connected (PIN)' : 'Connected'); watchStats(call.peerConnection); });
       });
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
     });
 
     function bindLanDataChannel(dc, myName, role) {
       lanDc = dc;
-      dc.onopen = () => {
-        try {
-          dc.send(JSON.stringify({ type: 'lan-hello', id: myPeerId, name: myName, role }));
-        } catch (_) {}
-      };
+      dc.onopen = () => { try { dc.send(JSON.stringify({ type: 'lan-hello', id: myPeerId, name: myName, role })); } catch (_) {} };
       dc.onmessage = (evt) => {
         try {
           const msg = JSON.parse(evt.data);
-          if (msg.type === 'lan-hello') {
-            roster = roster.filter(r => r.id !== msg.id);
-            roster.push({ id: msg.id, name: msg.name, role: msg.role });
-            renderRoster();
-          } else if (msg.type === 'lan-rename') {
-            const entry = roster.find(r => r.id === msg.id);
-            if (entry) {
-              entry.name = (msg.name || 'Rider').trim().slice(0, 24) || 'Rider';
-              renderRoster();
-            }
-          } else if (msg.type === 'music-status') {
-            handleIncomingMusicStatus(msg);
-          }
+          if (msg.type === 'lan-hello') { roster = roster.filter(r => r.id !== msg.id); roster.push({ id: msg.id, name: msg.name, role: msg.role }); renderRoster(); }
+          else if (msg.type === 'lan-rename') { const e = roster.find(r => r.id === msg.id); if (e) { e.name = (msg.name || 'Rider').trim().slice(0, 24) || 'Rider'; renderRoster(); } }
+          else if (msg.type === 'music-status') handleIncomingMusicStatus(msg);
         } catch (_) {}
       };
     }
@@ -1472,11 +1311,7 @@
       const stream = await ensureAudio();
       lanPc = new RTCPeerConnection({ iceServers: [] });
       stream.getTracks().forEach(t => lanPc.addTrack(t, stream));
-      lanPc.ontrack = e => {
-        remoteAudio.srcObject = e.streams[0];
-        setStatus('online', 'LAN Connected');
-        watchStats(lanPc);
-      };
+      lanPc.ontrack = e => { remoteAudio.srcObject = e.streams[0]; setStatus('online', 'LAN Connected'); watchStats(lanPc); };
       lanPc.oniceconnectionstatechange = () => {
         if (lanPc.iceConnectionState === 'disconnected' || lanPc.iceConnectionState === 'failed') {
           setStatus('offline', 'LAN Dropped');
@@ -1487,38 +1322,26 @@
     }
 
     document.getElementById('lanCreateOffer').addEventListener('click', async () => {
-      const myName = requireRiderName();
-      if (!myName) return;
+      const myName = requireRiderName(); if (!myName) return;
       myPeerId = 'lan-host-' + Math.random().toString(16).slice(2, 6);
       const pc = await initLanPc();
-      const dc = pc.createDataChannel('motocom-roster');
-      bindLanDataChannel(dc, myName, 'Host');
-      roster = [{ id: myPeerId, name: myName, role: 'Host' }];
-      renderRoster();
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      pc.onicecandidate = e => {
-        if (!e.candidate) document.getElementById('lanSdpOut').value = JSON.stringify(pc.localDescription);
-      };
+      bindLanDataChannel(pc.createDataChannel('motocom-roster'), myName, 'Host');
+      roster = [{ id: myPeerId, name: myName, role: 'Host' }]; renderRoster();
+      const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+      pc.onicecandidate = e => { if (!e.candidate) document.getElementById('lanSdpOut').value = JSON.stringify(pc.localDescription); };
       setStatus('connecting', 'Offer Ready');
     });
 
     document.getElementById('lanCreateAnswer').addEventListener('click', async () => {
-      const myName = requireRiderName();
-      if (!myName) return;
-      const raw = document.getElementById('lanSdpIn').value.trim();
-      if (!raw) return alert('Paste host offer SDP first.');
+      const myName = requireRiderName(); if (!myName) return;
+      const raw = document.getElementById('lanSdpIn').value.trim(); if (!raw) return alert('Paste host offer SDP first.');
       myPeerId = 'lan-rider-' + Math.random().toString(16).slice(2, 6);
       const pc = await initLanPc();
       pc.ondatachannel = (evt) => bindLanDataChannel(evt.channel, myName, 'Rider');
-      roster = [{ id: myPeerId, name: myName, role: 'Rider' }];
-      renderRoster();
+      roster = [{ id: myPeerId, name: myName, role: 'Rider' }]; renderRoster();
       await pc.setRemoteDescription(JSON.parse(raw));
-      const answer = await pc.createAnswer();
-      await pc.setLocalDescription(answer);
-      pc.onicecandidate = e => {
-        if (!e.candidate) document.getElementById('lanSdpOut').value = JSON.stringify(pc.localDescription);
-      };
+      const answer = await pc.createAnswer(); await pc.setLocalDescription(answer);
+      pc.onicecandidate = e => { if (!e.candidate) document.getElementById('lanSdpOut').value = JSON.stringify(pc.localDescription); };
       setStatus('connecting', 'Answer Ready');
     });
 
@@ -1527,6 +1350,7 @@
       if (!raw || !lanPc) return alert('Create offer first, then paste remote SDP.');
       await lanPc.setRemoteDescription(JSON.parse(raw));
       setStatus('connecting', 'Linking LAN...');
+      closeSetup();
     });
 
     const startTalk = async () => { await ensureAudio(); isTalking = true; setMicEnabled(true); };
@@ -1544,22 +1368,19 @@
     });
 
     document.getElementById('hangupBtn').addEventListener('click', () => {
-      clearInterval(statsTimer);
-      dataConns.forEach(c => { try { c.close(); } catch (_) {} });
-      dataConns = [];
+      if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+      stopViz();
+      dataConns.forEach(c => { try { c.close(); } catch (_) {} }); dataConns = [];
       if (lanDc) { try { lanDc.close(); } catch (_) {} lanDc = null; }
       if (activeCall) activeCall.close();
       if (peer) peer.destroy();
       if (lanPc) lanPc.close();
       peer = activeCall = lanPc = null;
-      myPeerId = null;
-      isHostRole = false;
-      hostPin = '';
-      roster = [];
-      renderRoster();
+      myPeerId = null; isHostRole = false; hostPin = '';
+      roster = []; renderRoster();
       setActiveRoleButton(null);
       rttVal.textContent = '--';
-      setStatus('', 'Idle');
+      setStatus('', 'Setup');
     });
 
     if ('serviceWorker' in navigator) {
