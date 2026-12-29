@@ -1,4 +1,4 @@
-const CACHE_NAME = "motocom-v10-shared-playlist";
+const CACHE_NAME = "motocom-v11-stream-fix";
 const ASSETS = [
   "/motocom-intercom-pwa/",
   "/motocom-intercom-pwa/index.html",

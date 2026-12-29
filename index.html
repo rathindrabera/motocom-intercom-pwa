@@ -136,14 +136,14 @@
     .sp-meta { flex: 1; min-width: 0; }
     .sp-title { font-size: 0.9rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sp-sub { font-size: 0.73rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sp-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sp-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .sp-play-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; color: #090611;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      width: 42px; height: 42px; border-radius: 50%; border: none; background: #fff; color: #090611;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem;
     }
     .sp-icon-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; color: #e5e7eb;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: transparent; color: #e5e7eb;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem;
     }
     .sp-play-btn:disabled, .sp-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .sp-progress-wrap { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: var(--muted); }
@@ -158,7 +158,6 @@
     .sp-duck { display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
     .sp-duck input { accent-color: var(--spotify); }
 
-    /* Shared Room Playlist */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; }
     .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 0.84rem; font-weight: 600; }
     .count-pill { font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; background: rgba(127, 0, 255, 0.25); color: #e9d5ff; }
@@ -183,7 +182,6 @@
     .roster-you { font-size: 0.68rem; color: var(--magenta); margin-left: 4px; font-weight: 600; }
     .roster-role { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
 
-    /* Sheets */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(9, 6, 17, 0.84); backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -210,7 +208,6 @@
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .btn-share { width: 100%; margin-top: 10px; background: rgba(127, 0, 255, 0.16); border: 1px solid rgba(255, 0, 255, 0.45); color: #f5d0fe; }
     .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.84rem; padding: 8px 0; }
-    .note { margin-top: 10px; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
     .banner { background: rgba(255, 179, 0, 0.14); border: 1px solid var(--warn); color: #ffe082; padding: 10px 12px; border-radius: 12px; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hidden { display: none !important; }
     footer { text-align: center; padding: 10px 16px 14px; font-size: 0.78rem; color: var(--muted); }
@@ -312,7 +309,7 @@
       </div>
     </div>
 
-    <!-- Spotify-style Now Playing -->
+    <!-- Spotify-style Now Playing with Prev / Play-Pause / Next synced to all riders -->
     <div class="spotify-card">
       <div class="sp-top">
         <span class="sp-badge"><span id="spDot" class="sp-dot paused"></span><span id="spBadgeText">Paused</span></span>
@@ -326,6 +323,7 @@
           <div id="spSub" class="sp-sub">Add a song to the shared room playlist</div>
         </div>
         <div class="sp-controls">
+          <button id="spPrevBtn" class="sp-icon-btn" type="button" aria-label="Previous Track" disabled>⏮</button>
           <button id="spPlayPauseBtn" class="sp-play-btn" type="button" aria-label="Play or Pause" disabled>▶</button>
           <button id="spNextBtn" class="sp-icon-btn" type="button" aria-label="Next Track" disabled>⏭</button>
         </div>
@@ -344,7 +342,6 @@
       </div>
     </div>
 
-    <!-- Shared Room Playlist (anyone can add; only owner can remove) -->
     <div class="card">
       <div class="section-head">
         <span>Room Playlist</span>
@@ -355,7 +352,6 @@
       </ul>
     </div>
 
-    <!-- Riders in Room -->
     <div class="card">
       <div class="section-head">
         <span>Riders in Room</span>
@@ -377,6 +373,7 @@
   <script>
     const STORAGE_NAME_KEY = 'motocom_rider_name';
     const STORAGE_SESSION_KEY = 'motocom_session_id';
+    const STORAGE_ROOM_KEY = 'motocom_last_room';
     const mySessionId = localStorage.getItem(STORAGE_SESSION_KEY) || ('rider-' + Math.random().toString(16).slice(2, 10));
     localStorage.setItem(STORAGE_SESSION_KEY, mySessionId);
 
@@ -408,6 +405,7 @@
     const spBadgeText = document.getElementById('spBadgeText');
     const spTitle = document.getElementById('spTitle');
     const spSub = document.getElementById('spSub');
+    const spPrevBtn = document.getElementById('spPrevBtn');
     const spPlayPauseBtn = document.getElementById('spPlayPauseBtn');
     const spNextBtn = document.getElementById('spNextBtn');
     const spCurTime = document.getElementById('spCurTime');
@@ -435,8 +433,9 @@
     const ctx = canvas.getContext('2d');
 
     let peer = null, activeCall = null, lanPc = null, lanDc = null;
-    let audioCtx = null, micRawStream = null, processedStream = null, destNode = null;
-    let gainNode = null, analyser = null, musicSourceNode = null, musicGainNode = null;
+    // IMPORTANT: Keep micGainNode separate from musicGainNode so muting the mic NEVER mutes music!
+    let audioCtx = null, micRawStream = null, micGainNode = null, processedStream = null, destNode = null;
+    let analyser = null, musicSourceNode = null, musicGainNode = null;
     let isTalking = false, openMic = false, wakeLock = null, statsTimer = null, vizRaf = null;
     let dataConns = [], roster = [], myPeerId = null, isHostRole = false, hostPin = '';
 
@@ -447,8 +446,24 @@
 
     const ICE_SERVERS = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
+    // Room persistence helpers
+    function saveActiveRoom(code, role, pin) {
+      localStorage.setItem(STORAGE_ROOM_KEY, JSON.stringify({ code, role, pin: pin || '', savedAt: Date.now() }));
+    }
+    function clearSavedRoom() {
+      localStorage.removeItem(STORAGE_ROOM_KEY);
+    }
+    function loadSavedRoom() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ROOM_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+
     const urlRoom = new URLSearchParams(window.location.search).get('room');
+    const savedRoom = loadSavedRoom();
     if (urlRoom) roomCodeInput.value = urlRoom.trim();
+    else if (savedRoom && savedRoom.code) roomCodeInput.value = savedRoom.code;
     quickRoomCode.textContent = roomCodeInput.value.trim() || 'RB-RIDE-100';
 
     function openSetup() { setupSheet.classList.remove('hidden'); }
@@ -517,7 +532,10 @@
       joinBtn.classList.toggle('role-active', role === 'join');
     }
 
-    // Reliable AudioContext + Music Playback (works locally even before P2P connect)
+    // Audio Graph:
+    //   micRawStream -> highpass(180Hz) -> micGainNode (0 when muted, slider when talking) -> comp -> destNode
+    //   musicPlayer  -> musicGainNode (always active, ducked when talking) -------------------------> destNode & audioCtx.destination
+    //   destNode.stream tracks stay ENABLED so music streams 24/7 even when mic is muted!
     function initMusicGraphOnly() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (!musicSourceNode) {
@@ -548,15 +566,22 @@
       const src = audioCtx.createMediaStreamSource(micRawStream);
       const hp = audioCtx.createBiquadFilter();
       hp.type = 'highpass'; hp.frequency.value = 180;
-      gainNode = audioCtx.createGain(); gainNode.gain.value = parseFloat(gainSlider.value);
+      micGainNode = audioCtx.createGain();
+      micGainNode.gain.value = (openMic || isTalking) ? parseFloat(gainSlider.value) : 0;
       const comp = audioCtx.createDynamicsCompressor();
       analyser = audioCtx.createAnalyser(); analyser.fftSize = 64;
       destNode = audioCtx.createMediaStreamDestination();
-      src.connect(hp); hp.connect(gainNode); gainNode.connect(comp); comp.connect(analyser); analyser.connect(destNode);
+      src.connect(hp);
+      hp.connect(micGainNode);
+      micGainNode.connect(comp);
+      comp.connect(analyser);
+      analyser.connect(destNode);
       if (musicGainNode) {
         try { musicGainNode.connect(destNode); } catch (_) {}
       }
       processedStream = destNode.stream;
+      // Keep the WebRTC output stream ALWAYS enabled so background music flows even when mic is muted!
+      processedStream.getAudioTracks().forEach(t => t.enabled = true);
       setMicEnabled(openMic || isTalking);
       if (!batteryToggle.checked && !document.hidden) drawViz();
       requestWakeLock();
@@ -564,8 +589,10 @@
     }
 
     function setMicEnabled(on) {
-      if (!processedStream) return;
-      processedStream.getAudioTracks().forEach(t => t.enabled = on);
+      if (micGainNode && audioCtx) {
+        const target = on ? parseFloat(gainSlider.value) : 0;
+        micGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.02);
+      }
       pttBtn.classList.toggle('talking', on);
       pttBtn.innerHTML = openMic ? 'OPEN<br/>MIC' : (on ? 'TALKING' : 'HOLD TO<br/>TALK');
       applyMusicDucking();
@@ -625,6 +652,14 @@
       if (lanDc && lanDc.readyState === 'open') { try { lanDc.send(JSON.stringify(stateMsg)); } catch (_) {} }
       renderRoster();
       renderPlaylist();
+      syncMusicControlsState();
+    }
+
+    function syncMusicControlsState() {
+      const hasTracks = playlist.length > 0;
+      spPrevBtn.disabled = !hasTracks;
+      spNextBtn.disabled = !hasTracks;
+      spPlayPauseBtn.disabled = !currentTrackId;
     }
 
     function renderRoster() {
@@ -659,7 +694,7 @@
               <div class="track-by">Added by ${escapeHtml(t.ownerName)}${isMine ? ' (You)' : ''}</div>
             </div>
             <div class="track-actions">
-              ${t.localUrl ? `<button class="mini-btn" data-play="${escapeHtml(t.id)}">Play</button>` : ''}
+              <button class="mini-btn" data-play="${escapeHtml(t.id)}">Play</button>
               ${isMine ? `<button class="mini-btn del" data-del="${escapeHtml(t.id)}">Remove</button>` : ''}
             </div>
           </li>
@@ -667,40 +702,52 @@
       }).join('');
 
       playlistList.querySelectorAll('[data-play]').forEach(btn => {
-        btn.addEventListener('click', () => playTrackById(btn.dataset.play, true));
+        btn.addEventListener('click', () => requestTrackSelection(btn.dataset.play, true));
       });
       playlistList.querySelectorAll('[data-del]').forEach(btn => {
         btn.addEventListener('click', () => removeTrackById(btn.dataset.del));
       });
     }
 
-    async function playTrackById(id, autoplay) {
-      const idx = playlist.findIndex(t => t.id === id);
-      if (idx < 0) return;
-      const track = playlist[idx];
+    // Any rider can trigger Prev / Next / Play / Pause for the whole room
+    async function requestTrackSelection(trackId, autoplay) {
+      currentTrackId = trackId;
+      isRemoteTrackPlaying = !!autoplay;
+      await applyLocalTrackPlayback(trackId, autoplay);
+      if (isHostRole) broadcastRoomState();
+      else sendToHost({ type: 'select-track', trackId, playing: !!autoplay });
+    }
+
+    async function applyLocalTrackPlayback(trackId, shouldPlay) {
+      const track = playlist.find(t => t.id === trackId);
+      if (!track) return;
       currentTrackId = track.id;
-      spPlayPauseBtn.disabled = false;
-      spNextBtn.disabled = playlist.length < 1;
+      syncMusicControlsState();
 
       if (track.localUrl) {
         initMusicGraphOnly();
         if (audioCtx && audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (_) {} }
-        musicPlayer.src = track.localUrl;
-        if (autoplay) {
+        if (musicPlayer.getAttribute('data-track-id') !== track.id) {
+          musicPlayer.src = track.localUrl;
+          musicPlayer.setAttribute('data-track-id', track.id);
+        }
+        if (shouldPlay) {
           try {
             await musicPlayer.play();
-            isRemoteTrackPlaying = false;
             updateSpotifyUI(track.name, `Added by ${track.ownerName} • Live in room`, true);
-          } catch (err) {
+          } catch (_) {
             updateSpotifyUI(track.name, 'Tap Play to allow audio', false);
           }
+        } else {
+          musicPlayer.pause();
+          updateSpotifyUI(track.name, `Added by ${track.ownerName} • Paused`, false);
         }
       } else {
-        updateSpotifyUI(track.name, `Added by ${track.ownerName} • File on owner's device`, isRemoteTrackPlaying);
+        // Another rider owns this file — pause our own local file so we don't overlap
+        musicPlayer.pause();
+        updateSpotifyUI(track.name, `Added by ${track.ownerName} • Streaming from owner`, !!shouldPlay);
       }
       renderPlaylist();
-      if (isHostRole) broadcastRoomState();
-      else sendToHost({ type: 'select-track', trackId: track.id, playing: !musicPlayer.paused });
     }
 
     function removeTrackById(id) {
@@ -710,10 +757,12 @@
       if (currentTrackId === id) {
         musicPlayer.pause();
         musicPlayer.removeAttribute('src');
+        musicPlayer.removeAttribute('data-track-id');
         currentTrackId = playlist[0] ? playlist[0].id : null;
         updateSpotifyUI(playlist[0] ? playlist[0].name : 'No track selected', playlist[0] ? `Added by ${playlist[0].ownerName}` : 'Add a song to the shared room playlist', false);
       }
       renderPlaylist();
+      syncMusicControlsState();
       if (isHostRole) broadcastRoomState();
       else sendToHost({ type: 'remove-track', trackId: id, ownerId: mySessionId });
     }
@@ -732,14 +781,12 @@
       const firstNew = added[0];
       playlist = playlist.concat(added);
       renderPlaylist();
+      syncMusicControlsState();
       if (!currentTrackId && firstNew) {
-        playTrackById(firstNew.id, false);
+        requestTrackSelection(firstNew.id, false);
       }
-      if (isHostRole) {
-        broadcastRoomState();
-      } else {
-        sendToHost({ type: 'add-tracks', tracks: added.map(t => ({ id: t.id, name: t.name, ownerId: t.ownerId, ownerName: t.ownerName })) });
-      }
+      if (isHostRole) broadcastRoomState();
+      else sendToHost({ type: 'add-tracks', tracks: added.map(t => ({ id: t.id, name: t.name, ownerId: t.ownerId, ownerName: t.ownerName })) });
       e.target.value = '';
     });
 
@@ -752,35 +799,31 @@
       spPlayPauseBtn.textContent = playing ? '❚❚' : '▶';
     }
 
-    spPlayPauseBtn.addEventListener('click', async () => {
-      if (!currentTrackId) return;
-      const track = playlist.find(t => t.id === currentTrackId);
-      if (track && track.localUrl) {
-        initMusicGraphOnly();
-        if (audioCtx && audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (_) {} }
-        if (musicPlayer.paused) {
-          try { await musicPlayer.play(); updateSpotifyUI(track.name, `Added by ${track.ownerName} • Live`, true); } catch (_) {}
-        } else {
-          musicPlayer.pause();
-          updateSpotifyUI(track.name, `Added by ${track.ownerName} • Paused`, false);
-        }
-        if (isHostRole) broadcastRoomState();
-        else sendToHost({ type: 'select-track', trackId: track.id, playing: !musicPlayer.paused });
-      }
+    spPrevBtn.addEventListener('click', () => {
+      if (!playlist.length) return;
+      const idx = playlist.findIndex(t => t.id === currentTrackId);
+      const prev = playlist[(idx - 1 + playlist.length) % playlist.length];
+      requestTrackSelection(prev.id, true);
     });
 
     spNextBtn.addEventListener('click', () => {
       if (!playlist.length) return;
       const idx = playlist.findIndex(t => t.id === currentTrackId);
       const next = playlist[(idx + 1) % playlist.length];
-      playTrackById(next.id, true);
+      requestTrackSelection(next.id, true);
+    });
+
+    spPlayPauseBtn.addEventListener('click', async () => {
+      if (!currentTrackId) return;
+      const curPlaying = !musicPlayer.paused || isRemoteTrackPlaying;
+      requestTrackSelection(currentTrackId, !curPlaying);
     });
 
     musicPlayer.addEventListener('ended', () => {
       if (!playlist.length) return;
       const idx = playlist.findIndex(t => t.id === currentTrackId);
       const next = playlist[(idx + 1) % playlist.length];
-      playTrackById(next.id, true);
+      requestTrackSelection(next.id, true);
     });
 
     musicPlayer.addEventListener('timeupdate', () => {
@@ -795,7 +838,12 @@
     });
     musicVolSlider.addEventListener('input', applyMusicDucking);
     duckToggle.addEventListener('change', applyMusicDucking);
-    gainSlider.addEventListener('input', () => { gainLabel.textContent = gainSlider.value + 'x'; if (gainNode) gainNode.gain.value = parseFloat(gainSlider.value); });
+    gainSlider.addEventListener('input', () => {
+      gainLabel.textContent = gainSlider.value + 'x';
+      if (micGainNode && (openMic || isTalking) && audioCtx) {
+        micGainNode.gain.setTargetAtTime(parseFloat(gainSlider.value), audioCtx.currentTime, 0.02);
+      }
+    });
     sosPhone.addEventListener('input', () => { sosCallBtn.href = 'tel:' + sosPhone.value.trim(); });
 
     function watchStats(pc) {
@@ -861,6 +909,7 @@
         } else if (data.type === 'select-track') {
           currentTrackId = data.trackId;
           isRemoteTrackPlaying = !!data.playing;
+          applyLocalTrackPlayback(currentTrackId, isRemoteTrackPlaying);
           broadcastRoomState();
         }
       } else {
@@ -869,26 +918,26 @@
         } else if (data.type === 'room-state') {
           if (Array.isArray(data.roster)) roster = data.roster;
           if (Array.isArray(data.playlist)) mergePlaylistFromRemote(data.playlist);
-          currentTrackId = data.currentTrackId || null;
-          isRemoteTrackPlaying = !!data.playing;
-          const cur = playlist.find(t => t.id === currentTrackId);
-          if (cur && musicPlayer.paused) {
-            updateSpotifyUI(cur.name, `Added by ${cur.ownerName}`, isRemoteTrackPlaying);
-            spPlayPauseBtn.disabled = !cur.localUrl;
-            spNextBtn.disabled = playlist.length < 1;
-          }
+          const nextId = data.currentTrackId || null;
+          const nextPlaying = !!data.playing;
+          currentTrackId = nextId;
+          isRemoteTrackPlaying = nextPlaying;
+          if (currentTrackId) applyLocalTrackPlayback(currentTrackId, isRemoteTrackPlaying);
           renderRoster();
           renderPlaylist();
+          syncMusicControlsState();
         }
       }
     }
 
     function sanitizeCode(c) { return c.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
 
-    hostBtn.addEventListener('click', async () => {
+    async function startHostRoom(codeRaw, pin) {
       const myName = requireRiderName(); if (!myName) return;
-      const code = sanitizeCode(roomCodeInput.value); if (!code) return alert('Enter a room code.');
-      hostPin = roomPinInput.value.trim(); isHostRole = true; setActiveRoleButton('host');
+      const code = sanitizeCode(codeRaw); if (!code) return alert('Enter a room code.');
+      hostPin = pin || ''; isHostRole = true; setActiveRoleButton('host');
+      saveActiveRoom(codeRaw.trim(), 'host', hostPin);
+      quickRoomCode.textContent = codeRaw.trim();
       const stream = await ensureAudio();
       if (peer) peer.destroy();
       dataConns = []; myPeerId = 'motocom-' + code;
@@ -909,12 +958,14 @@
         call.on('stream', s => { remoteAudio.srcObject = s; setStatus('online', hostPin ? 'Connected (PIN)' : 'Connected'); watchStats(call.peerConnection); });
       });
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
-    });
+    }
 
-    joinBtn.addEventListener('click', async () => {
+    async function startJoinRoom(codeRaw, pin) {
       const myName = requireRiderName(); if (!myName) return;
-      const code = sanitizeCode(roomCodeInput.value); if (!code) return alert('Enter a room code.');
-      const pin = roomPinInput.value.trim(); isHostRole = false; setActiveRoleButton('join');
+      const code = sanitizeCode(codeRaw); if (!code) return alert('Enter a room code.');
+      isHostRole = false; setActiveRoleButton('join');
+      saveActiveRoom(codeRaw.trim(), 'join', pin || '');
+      quickRoomCode.textContent = codeRaw.trim();
       const stream = await ensureAudio();
       if (peer) peer.destroy();
       dataConns = []; myPeerId = 'me';
@@ -928,15 +979,32 @@
         const hostId = 'motocom-' + code;
         const conn = peer.connect(hostId, { reliable: true });
         dataConns.push(conn);
-        conn.on('open', () => { conn.send({ type: 'join', name: myName, pin }); conn.send({ type: 'request-roster', pin }); });
+        conn.on('open', () => { conn.send({ type: 'join', name: myName, pin: pin || '' }); conn.send({ type: 'request-roster', pin: pin || '' }); });
         conn.on('data', d => applyIncomingData(d, conn));
         conn.on('close', () => { if (statusText.textContent !== 'Wrong PIN') setStatus('offline', 'Host Left'); });
-        const call = peer.call(hostId, stream, { metadata: { pin } });
+        const call = peer.call(hostId, stream, { metadata: { pin: pin || '' } });
         activeCall = call;
         call.on('stream', s => { remoteAudio.srcObject = s; setStatus('online', pin ? 'Connected (PIN)' : 'Connected'); watchStats(call.peerConnection); });
       });
       peer.on('error', err => setStatus('offline', err.type || 'Error'));
-    });
+    }
+
+    hostBtn.addEventListener('click', () => startHostRoom(roomCodeInput.value, roomPinInput.value.trim()));
+    joinBtn.addEventListener('click', () => startJoinRoom(roomCodeInput.value, roomPinInput.value.trim()));
+
+    // Auto-offer rejoin prompt if page was refreshed while in a room
+    if (savedRoom && savedRoom.code && getRiderName()) {
+      setTimeout(() => {
+        if (!peer && !lanPc) {
+          roomCodeInput.value = savedRoom.code;
+          roomPinInput.value = savedRoom.pin || '';
+          quickRoomCode.textContent = savedRoom.code;
+          quickRoomMeta.textContent = `Tap to rejoin last room (${savedRoom.role})`;
+          if (savedRoom.role === 'host') startHostRoom(savedRoom.code, savedRoom.pin);
+          else startJoinRoom(savedRoom.code, savedRoom.pin);
+        }
+      }, 400);
+    }
 
     function bindLanDataChannel(dc, myName, role) {
       lanDc = dc;
@@ -980,6 +1048,7 @@
     pttBtn.addEventListener('pointerdown', startTalk); pttBtn.addEventListener('pointerup', stopTalk); pttBtn.addEventListener('pointercancel', stopTalk); pttBtn.addEventListener('pointerleave', stopTalk);
     openMicBtn.addEventListener('click', async () => { await ensureAudio(); openMic = !openMic; openMicBtn.textContent = 'Open-Mic: ' + (openMic ? 'ON' : 'OFF'); setMicEnabled(openMic || isTalking); });
     document.getElementById('hangupBtn').addEventListener('click', () => {
+      clearSavedRoom();
       if (statsTimer) { clearInterval(statsTimer); statsTimer = null; } stopViz();
       dataConns.forEach(c => { try { c.close(); } catch (_) {} }); dataConns = [];
       if (lanDc) { try { lanDc.close(); } catch (_) {} lanDc = null; }
